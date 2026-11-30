@@ -12,7 +12,7 @@
             <p class="kicker">04 — About BCRL</p>
             <h1>Purpose, mission, vision.</h1>
             <p class="lede">Big Cheese Record Label is a Myanmar-born music and artist development label. We discover potential, nurture authentic artistry, and create music that moves people.</p>
-            <div class="about-hero-actions">
+            <div class="actions about-hero-actions">
                 <a class="btn btn-gold" href="#founders">Meet the founders</a>
                 <a class="btn btn-line" href="{{ route('auditions.apply') }}">Join the journey</a>
             </div>

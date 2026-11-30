@@ -265,7 +265,14 @@ html[lang="zh"] { line-height: 1.7; }
 .nav-drawer[hidden] { display: none !important; }
 
 .nav-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
     border: 0;
+    padding: 0;
+    cursor: pointer;
     background: rgba(0, 0, 0, 0.55);
     opacity: 0;
     transition: opacity 0.2s ease;
@@ -276,6 +283,7 @@ html[lang="zh"] { line-height: 1.7; }
 .nav-panel {
     position: absolute;
     inset: 0 0 0 auto;
+    z-index: 1;
     width: min(100vw, 420px);
     background: var(--nav-panel);
     border-left: 1px solid var(--line);
@@ -2255,10 +2263,13 @@ code { font-size: 0.92em; color: var(--gold); }
     }
 
     .hero-watermark {
-        font-size: clamp(3.6rem, 28vw, 6rem);
+        font-size: clamp(3.2rem, 24vw, 5.2rem);
         right: -0.08em;
         bottom: -0.08em;
-        opacity: 0.7;
+        max-width: 70vw;
+        overflow: hidden;
+        opacity: 0.42;
+        pointer-events: none;
     }
 
     .hero .mark,
@@ -2270,7 +2281,7 @@ code { font-size: 0.92em; color: var(--gold); }
 
     .display {
         font-size: clamp(1.85rem, 9vw, 2.55rem);
-        max-width: 12ch;
+        max-width: none;
         overflow-wrap: anywhere;
         word-break: break-word;
     }
@@ -2323,10 +2334,119 @@ code { font-size: 0.92em; color: var(--gold); }
     }
     .home-hero .actions .btn,
     .page-hero .actions .btn,
+    .about-hero-actions .btn,
     .form .btn,
-    .finale .actions .btn {
+    .finale .actions .btn,
+    .sleeve .actions .btn,
+    .player .actions .btn,
+    .identity .actions .btn,
+    .section .actions .btn {
         flex: 1 1 100%;
         width: 100%;
+    }
+
+    .auditions-hero .display,
+    .about-pillars-section .section-head h2 {
+        max-width: none;
+    }
+
+    .about-manifesto-mark {
+        display: none;
+    }
+
+    .about-manifesto blockquote::before {
+        font-size: 2.2rem;
+    }
+
+    .about-value-rail {
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .about-value-rail li {
+        padding: 7px 11px;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+    }
+
+    .about-page-hero {
+        min-height: clamp(300px, 78vw, 420px);
+    }
+
+    .footer {
+        padding-bottom: max(56px, calc(env(safe-area-inset-bottom) + 36px));
+        overflow: hidden;
+    }
+
+    .footer::after {
+        font-size: clamp(3.4rem, 22vw, 5rem);
+        opacity: 0.55;
+        bottom: -0.18em;
+    }
+
+    .blank-hero {
+        min-height: clamp(280px, 62svh, 420px);
+    }
+
+    .finale-decor {
+        min-height: 260px;
+    }
+
+    .faq details summary {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .faq details summary span:first-child {
+        font-size: 0.95rem;
+    }
+
+    .field span,
+    .admin-field span {
+        overflow-wrap: anywhere;
+    }
+
+    .credit-list .credit-roles,
+    .credit-list .credit-values {
+        grid-column: 1 / -1;
+        border-right: 0 !important;
+        border-left: 0 !important;
+    }
+
+    .pager {
+        margin-top: 18px;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .pager nav,
+    .pager .flex {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        row-gap: 8px;
+    }
+
+    .pager a,
+    .pager span {
+        min-height: 40px;
+        min-width: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        text-decoration: none;
+        font-size: 0.88rem;
+    }
+
+    .pager [aria-current="page"],
+    .pager span[aria-current="page"] {
+        background: var(--gold);
+        color: #111;
+        border-color: var(--gold);
     }
 
     .band {
@@ -2524,11 +2644,13 @@ code { font-size: 0.92em; color: var(--gold); }
         margin-left: 0;
         margin-right: 0;
         padding-bottom: 4px;
+        padding-right: 18px;
         max-width: 100%;
         overflow-x: auto;
         flex-wrap: nowrap;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
+        mask-image: linear-gradient(90deg, #000 85%, transparent);
     }
     .chips::-webkit-scrollbar,
     .month-jump::-webkit-scrollbar { display: none; }
@@ -2569,7 +2691,8 @@ code { font-size: 0.92em; color: var(--gold); }
     .footer {
         gap: 22px;
         grid-template-columns: 1fr;
-        padding-bottom: max(28px, env(safe-area-inset-bottom));
+        padding-bottom: max(56px, calc(env(safe-area-inset-bottom) + 36px));
+        overflow: hidden;
     }
 
     .content-box {
@@ -2690,6 +2813,18 @@ code { font-size: 0.92em; color: var(--gold); }
 }
 
 @media (max-width: 380px) {
+    .header-actions { gap: 4px; }
+    .lang-pill {
+        padding: 0 8px;
+        font-size: 0.78rem;
+        max-width: 6.5rem;
+    }
+    .icon-pill,
+    .nav-toggle {
+        width: 38px;
+        min-height: 38px;
+    }
+
     .member-grid,
     .poster-grid { grid-template-columns: 1fr; }
 
@@ -3506,18 +3641,47 @@ body:not(.admin-body)::after {
 @media (max-width: 480px) {
     .home-hero .actions,
     .page-hero .actions,
+    .about-hero-actions,
     .finale .actions,
-    .identity .actions {
+    .identity .actions,
+    .sleeve .actions,
+    .player .actions,
+    .section .actions {
         flex-direction: column;
         align-items: stretch;
     }
 
     .home-hero .actions .btn,
     .page-hero .actions .btn,
+    .about-hero-actions .btn,
     .finale .actions .btn,
-    .identity .actions .btn {
+    .identity .actions .btn,
+    .sleeve .actions .btn,
+    .player .actions .btn,
+    .section .actions .btn {
         width: 100%;
         justify-content: center;
+    }
+
+    .site-header {
+        gap: 6px;
+        min-width: 0;
+    }
+
+    .header-actions {
+        gap: 5px;
+        min-width: 0;
+    }
+
+    .lang-pill {
+        max-width: 7.5rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .member-grid {
+        grid-template-columns: 1fr;
     }
 }
 

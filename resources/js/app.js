@@ -208,7 +208,7 @@ function bootHero() {
 }
 
 function bindParallax() {
-    if (reduceMotion) {
+    if (reduceMotion || window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(max-width: 759px)').matches) {
         return;
     }
 
@@ -244,7 +244,7 @@ function bindParallax() {
 }
 
 function mountAmbient() {
-    if (reduceMotion || document.querySelector('.ambient')) {
+    if (reduceMotion || window.matchMedia('(max-width: 759px)').matches || document.querySelector('.ambient')) {
         return;
     }
 
