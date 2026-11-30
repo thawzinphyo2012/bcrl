@@ -135,7 +135,7 @@ function markReveal(el, extraClass = '', delay = 0) {
 }
 
 function prepareReveals() {
-    document.querySelectorAll('.section-head, .page-hero .about-hero-copy, .finale-copy').forEach((el) => {
+    document.querySelectorAll('.section-head, .page-hero .about-hero-copy, .finale-copy, .about-manifesto').forEach((el) => {
         markReveal(el);
     });
 
@@ -192,18 +192,18 @@ function observeReveals() {
 }
 
 function bootHero() {
-    const hero = document.querySelector('.hero');
-    if (!hero) {
+    const heroes = document.querySelectorAll('.hero, .about-page-hero');
+    if (!heroes.length) {
         return;
     }
 
     if (reduceMotion) {
-        hero.classList.add('is-ready');
+        heroes.forEach((hero) => hero.classList.add('is-ready'));
         return;
     }
 
     window.requestAnimationFrame(() => {
-        hero.classList.add('is-ready');
+        heroes.forEach((hero) => hero.classList.add('is-ready'));
     });
 }
 
