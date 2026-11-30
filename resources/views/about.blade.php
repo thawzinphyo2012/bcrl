@@ -8,8 +8,6 @@
         <div class="about-hero-media" aria-hidden="true">
             <img src="{{ asset('images/about/hero.jpg') }}" alt="">
         </div>
-        <div class="about-hero-ornament" aria-hidden="true"></div>
-        <p class="hero-watermark" aria-hidden="true">ABOUT</p>
         <div class="about-hero-copy">
             <p class="kicker">04 — About BCRL</p>
             <h1>Purpose, mission, vision.</h1>

@@ -3712,37 +3712,6 @@ body:not(.admin-body)::after {
     transform: scale(1);
 }
 
-.about-hero-ornament {
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 1px;
-    z-index: 2;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        color-mix(in srgb, var(--gold) 70%, transparent) 18%,
-        color-mix(in srgb, var(--gold) 25%, transparent) 52%,
-        transparent 100%
-    );
-    pointer-events: none;
-}
-
-.about-hero-ornament::before,
-.about-hero-ornament::after {
-    content: '';
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    border: 1px solid color-mix(in srgb, var(--gold) 75%, transparent);
-    border-radius: 2px;
-    transform: rotate(45deg);
-    bottom: -5px;
-    background: color-mix(in srgb, var(--ink) 70%, transparent);
-}
-
-.about-hero-ornament::before { left: 18%; }
-.about-hero-ornament::after { left: 52%; }
-
 .about-hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -4022,8 +3991,6 @@ body:not(.admin-body)::after {
         font-size: clamp(1.2rem, 5.6vw, 1.55rem);
     }
 
-    .about-hero-ornament::before { left: 12%; }
-    .about-hero-ornament::after { left: 62%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
