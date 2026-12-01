@@ -32,6 +32,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+    <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true" data-cursor-glow></div>
     <a class="skip" href="#content">{{ __('site.skip') }}</a>
     <div class="shell">
         @include('partials.header')

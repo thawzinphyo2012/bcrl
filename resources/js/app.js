@@ -288,6 +288,95 @@ function bindMagneticButtons() {
     });
 }
 
+function bindScrollChrome() {
+    const bar = document.querySelector('[data-scroll-progress]');
+    const header = document.querySelector('.site-header');
+    if (!bar && !header) {
+        return;
+    }
+
+    const sync = () => {
+        const doc = document.documentElement;
+        const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+        if (bar) {
+            bar.style.transform = `scaleX(${ratio})`;
+        }
+        header?.classList.toggle('is-scrolled', window.scrollY > 18);
+    };
+
+    window.addEventListener('scroll', sync, { passive: true });
+    sync();
+}
+
+function bindCursorGlow() {
+    const glow = document.querySelector('[data-cursor-glow]');
+    if (
+        !glow ||
+        reduceMotion ||
+        window.matchMedia('(pointer: coarse)').matches ||
+        window.matchMedia('(max-width: 759px)').matches
+    ) {
+        glow?.remove();
+        return;
+    }
+
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+    let tx = x;
+    let ty = y;
+    let raf = 0;
+
+    const tick = () => {
+        x += (tx - x) * 0.16;
+        y += (ty - y) * 0.16;
+        glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        raf = window.requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('pointermove', (event) => {
+        tx = event.clientX;
+        ty = event.clientY;
+        glow.classList.add('is-on');
+    }, { passive: true });
+
+    document.documentElement.addEventListener('mouseleave', () => {
+        glow.classList.remove('is-on');
+    });
+
+    raf = window.requestAnimationFrame(tick);
+
+    window.addEventListener('beforeunload', () => {
+        window.cancelAnimationFrame(raf);
+    }, { once: true });
+}
+
+function bindShineSweep() {
+    if (reduceMotion) {
+        return;
+    }
+
+    document.querySelectorAll('.band, .song-card, .about-pillar, .news-card').forEach((card) => {
+        if (getComputedStyle(card).position === 'static') {
+            card.style.position = 'relative';
+        }
+
+        let beam = card.querySelector('.shine-beam');
+        if (!beam) {
+            beam = document.createElement('span');
+            beam.className = 'shine-beam';
+            beam.setAttribute('aria-hidden', 'true');
+            card.appendChild(beam);
+        }
+
+        card.addEventListener('pointerenter', () => {
+            beam.classList.remove('is-on');
+            void beam.offsetWidth;
+            beam.classList.add('is-on');
+        });
+    });
+}
+
 prepareReveals();
 observeReveals();
 bootHero();
@@ -295,3 +384,6 @@ bindParallax();
 mountAmbient();
 bindToTop();
 bindMagneticButtons();
+bindScrollChrome();
+bindCursorGlow();
+bindShineSweep();
