@@ -79,6 +79,6 @@
             </form>
         @endauth
 
-        <p class="nav-foot">{{ config('bcrl.motto') }}</p>
+        <p class="nav-foot">{{ __('site.motto') }}</p>
     </div>
 </div>

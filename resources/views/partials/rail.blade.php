@@ -25,5 +25,5 @@
             @endforeach
         </nav>
     </div>
-    <p class="rail-foot">{{ config('bcrl.motto') }}</p>
+    <p class="rail-foot">{{ __('site.motto') }}</p>
 </aside>

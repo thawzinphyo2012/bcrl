@@ -47,14 +47,9 @@
         @unless (request()->routeIs('studio.*') || request()->routeIs('dashboard') || request()->routeIs('login') || request()->routeIs('register'))
         <div class="ticker" aria-hidden="true">
             <div class="ticker-track">
-                <span>{{ config('bcrl.motto') }}</span>
-                <span>Big Cheese Record Label</span>
-                <span>Create with Passion</span>
-                <span>Big Potential with Big Cheese</span>
-                <span>{{ config('bcrl.motto') }}</span>
-                <span>Big Cheese Record Label</span>
-                <span>Create with Passion</span>
-                <span>Big Potential with Big Cheese</span>
+                @foreach (array_merge(__('site.ticker'), __('site.ticker')) as $line)
+                    <span>{{ $line }}</span>
+                @endforeach
             </div>
         </div>
         @endunless

@@ -32,9 +32,9 @@ class StoreAuditionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'consent.accepted' => 'Please confirm that BCRL may contact you about this application.',
-            'why.min' => 'Tell us a little more — at least a sentence or two.',
-            'company_website.max' => 'This application could not be submitted.',
+            'consent.accepted' => __('pages.apply.validation.consent'),
+            'why.min' => __('pages.apply.validation.why_min'),
+            'company_website.max' => __('pages.apply.validation.spam'),
         ];
     }
 }

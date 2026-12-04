@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\LocalizedCatalog;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -18,6 +19,11 @@ class Member extends Model
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);
+    }
+
+    public function localizedBio(): ?string
+    {
+        return LocalizedCatalog::memberBio($this);
     }
 
     public function initials(): string

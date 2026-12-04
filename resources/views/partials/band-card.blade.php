@@ -10,7 +10,7 @@
                 @isset($membersLabel)
                     {{ $membersLabel }}
                 @else
-                    {{ $group->members_count }} members · {{ $group->genre }}
+                    {{ __('pages.common.members_genre', ['count' => $group->members_count, 'genre' => $group->genre]) }}
                 @endisset
             </small>
         </span>

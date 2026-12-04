@@ -53,6 +53,21 @@ class ExampleTest extends TestCase
             ->assertSee('Fresh Youth Energy');
     }
 
+    public function test_an_artist_page_localizes_ui_and_copy_for_myanmar(): void
+    {
+        $this->seed();
+
+        $this->withCookie('bcrl_locale', 'my')
+            ->get('/artists/chezzen')
+            ->assertOk()
+            ->assertSee('တရားဝင် ချန်နယ်', false)
+            ->assertSee('အနုပညာရှင်အားလုံး', false)
+            ->assertSee('ChezZen အတွင်းရှိ လူများ။', false)
+            ->assertSee('ခိုင်မာသော လှပမှု', false)
+            ->assertDontSee('Official channel', false)
+            ->assertDontSee('The people inside ChezZen.', false);
+    }
+
     public function test_a_visitor_can_apply_for_an_audition(): void
     {
         $this->seed();

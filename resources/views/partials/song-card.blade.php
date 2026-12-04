@@ -13,8 +13,8 @@
     <h3><a href="{{ route('music.show', $song) }}">{{ $song->title }}</a></h3>
     @if ($song->audioUrl())
         <audio controls preload="none" src="{{ $song->audioUrl() }}">
-            <a href="{{ $song->audioUrl() }}">Play audio</a>
+            <a href="{{ $song->audioUrl() }}">{{ __('pages.common.play_audio') }}</a>
         </audio>
     @endif
-    <p><a class="text-link" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">Listen here</a></p>
+    <p><a class="text-link" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.listen_here') }}</a></p>
 </article>

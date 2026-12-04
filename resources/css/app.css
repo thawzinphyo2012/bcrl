@@ -650,7 +650,7 @@ html[lang="zh"] { line-height: 1.7; }
     background:
         radial-gradient(520px 220px at 100% 0%, color-mix(in srgb, var(--band-ink) 18%, transparent), transparent 55%),
         linear-gradient(160deg, color-mix(in srgb, var(--band) 88%, #000), #0a0808);
-    color: #f4f0ef;
+    color: var(--band-ink, #f4f0ef);
     min-height: 128px;
     box-shadow: inset 3px 0 0 color-mix(in srgb, var(--band, var(--gold)) 80%, #fff);
     transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
@@ -884,7 +884,7 @@ html[lang="zh"] { line-height: 1.7; }
     background:
         radial-gradient(520px 240px at 100% 0%, color-mix(in srgb, var(--band-ink) 16%, transparent), transparent 55%),
         linear-gradient(160deg, color-mix(in srgb, var(--band) 90%, #000), #0a0808);
-    color: var(--foam);
+    color: var(--band-ink, #fbf6ee);
 }
 
 .identity h1 {
@@ -980,7 +980,7 @@ html[lang="zh"] { line-height: 1.7; }
     aspect-ratio: 1;
     width: 100%;
     background: linear-gradient(160deg, color-mix(in srgb, var(--band) 80%, #000), #0a0808);
-    color: var(--foam);
+    color: var(--band-ink, #fbf6ee);
     border-radius: 16px;
     overflow: hidden;
     display: flex;
@@ -1437,6 +1437,16 @@ html[lang="zh"] { line-height: 1.7; }
     border-color: rgba(255, 255, 255, 0.2);
 }
 
+[data-theme="light"] .identity,
+[data-theme="light"] .identity h1,
+[data-theme="light"] .identity p {
+    color: var(--band-ink, #fbf6ee);
+}
+
+[data-theme="light"] .identity .kicker {
+    color: var(--gold);
+}
+
 [data-theme="light"] .hero {
     background:
         radial-gradient(ellipse 80% 60% at 80% 0%, rgba(226, 163, 34, 0.2), transparent 60%),
@@ -1649,20 +1659,33 @@ html[lang="zh"] { line-height: 1.7; }
 }
 
 .faq { display: grid; gap: 10px; }
+
+.faq details {
+    interpolate-size: allow-keywords;
+}
+
 .faq details summary {
     cursor: pointer;
     list-style: none;
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto 1fr auto;
     gap: 12px;
     align-items: start;
 }
+
 .faq details summary::-webkit-details-marker { display: none; }
-.faq details summary span:first-child {
+
+.faq-num {
     font-family: var(--serif);
     font-weight: 600;
     color: var(--gold);
+    padding-top: 2px;
 }
+
+.faq-q {
+    min-width: 0;
+}
+
 .faq details summary em {
     display: block;
     font-style: normal;
@@ -1670,7 +1693,83 @@ html[lang="zh"] { line-height: 1.7; }
     margin-top: 4px;
     color: var(--muted);
 }
-.faq details p { margin: 10px 0 0; color: var(--muted); }
+
+.faq-chevron {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    margin-top: -2px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+    background: color-mix(in srgb, var(--foam) 5%, transparent);
+    display: grid;
+    place-items: center;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.35s ease;
+}
+
+.faq-chevron::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg) translate(-1px, -2px);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq details[open] .faq-chevron::before {
+    transform: rotate(-135deg) translate(-1px, -2px);
+}
+
+.faq details[open] .faq-chevron {
+    border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+    background: var(--gold-soft);
+}
+
+.faq details::details-content {
+    display: block;
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.3s ease,
+        content-visibility 0.4s allow-discrete;
+}
+
+.faq details[open]::details-content {
+    height: auto;
+    opacity: 1;
+}
+
+@starting-style {
+    .faq details[open]::details-content {
+        height: 0;
+        opacity: 0;
+    }
+}
+
+.faq-panel {
+    padding-top: 4px;
+}
+
+.faq-panel p {
+    margin: 0;
+    padding-top: 8px;
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq details::details-content,
+    .faq-chevron,
+    .faq-chevron::before {
+        transition: none;
+    }
+}
 
 .form {
     display: grid;
@@ -2393,12 +2492,19 @@ code { font-size: 0.92em; color: var(--gold); }
     }
 
     .faq details summary {
-        grid-template-columns: 1fr;
-        gap: 6px;
+        grid-template-columns: auto 1fr auto;
+        gap: 8px;
+        align-items: center;
     }
 
-    .faq details summary span:first-child {
+    .faq-num {
         font-size: 0.95rem;
+    }
+
+    .faq-chevron {
+        width: 32px;
+        height: 32px;
+        margin-top: 0;
     }
 
     .field span,
@@ -3447,9 +3553,14 @@ body:not(.admin-body)::after {
 
 .page-hero h1,
 .section h2,
-.finale h2,
-.identity h1 {
+.finale h2 {
     color: var(--foam);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+.identity h1 {
+    color: var(--band-ink, #fbf6ee);
     background: none;
     -webkit-text-fill-color: currentColor;
 }

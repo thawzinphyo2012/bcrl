@@ -123,4 +123,13 @@ return [
 
     'skip' => '跳到内容',
     'back_top' => '回到顶部',
+
+    'motto' => '热情创造，Big Cheese 成就大潜力。',
+
+    'ticker' => [
+        '热情创造，Big Cheese 成就大潜力。',
+        'Big Cheese Record Label',
+        '热情创造',
+        'Big Cheese 成就大潜力',
+    ],
 ];

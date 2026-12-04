@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Music')
-@section('description', 'Songs, albums, and lyrics videos from the artists of Big Cheese Record Label.')
+@section('title', __('pages.music.title'))
+@section('description', __('pages.music.meta'))
 
 @section('content')
     <header class="page-hero about-hero">
@@ -10,21 +10,21 @@
         </div>
         <p class="hero-watermark" aria-hidden="true">MUSIC</p>
         <div class="about-hero-copy">
-            <p class="kicker">03 — Music</p>
-            <h1>Music that moves people.</h1>
-            <p class="lede">Every song has a story. Every sound carries an emotion. From original releases and covers to collaborations and creative projects, explore the music created by the artists of Big Cheese Record Label.</p>
-            <p>We believe music is more than entertainment. It is a way to express ourselves, connect with others, and create memories that last.</p>
+            <p class="kicker">{{ __('pages.music.kicker') }}</p>
+            <h1>{{ __('pages.music.heading') }}</h1>
+            <p class="lede">{{ __('pages.music.lede') }}</p>
+            <p>{{ __('pages.music.lede_2') }}</p>
             <div class="actions">
-                <a class="btn btn-ink" href="#playlists">Listen to our music</a>
-                <a class="btn btn-line" href="{{ config('bcrl.explore_url') }}" target="_blank" rel="noopener noreferrer">Explore all releases</a>
+                <a class="btn btn-ink" href="#playlists">{{ __('pages.music.cta_listen') }}</a>
+                <a class="btn btn-line" href="{{ config('bcrl.explore_url') }}" target="_blank" rel="noopener noreferrer">{{ __('pages.music.cta_explore') }}</a>
             </div>
         </div>
     </header>
 
     <section class="section">
         <div class="section-head">
-            <p class="kicker">Latest releases</p>
-            <h2>Just shared.</h2>
+            <p class="kicker">{{ __('pages.music.latest_kicker') }}</p>
+            <h2>{{ __('pages.music.latest_title') }}</h2>
         </div>
         <div class="poster-grid">
             @foreach ($latest as $song)
@@ -35,12 +35,12 @@
 
     <section class="section" id="playlists">
         <div class="section-head">
-            <p class="kicker">Monthly song collections</p>
-            <h2>Listen in the order they arrived.</h2>
-            <p>Each group’s songs are gathered by month so you can move through the catalogue in sequence. A poster sits with every track. When an audio file is added, the player appears on the card.</p>
-            <p class="note" lang="my">လအလိုက် နားထောင်နိုင်ရန် သီချင်းများကို လအလိုက် စီထားပါတယ်။ တရားဝင်ထွက်ရှိသည့်လနှင့် မတူပါက Studio မှာ ပြင်နိုင်ပါတယ်။</p>
+            <p class="kicker">{{ __('pages.music.playlists_kicker') }}</p>
+            <h2>{{ __('pages.music.playlists_title') }}</h2>
+            <p>{{ __('pages.music.playlists_text') }}</p>
+            <p class="note">{{ __('pages.music.playlists_note') }}</p>
         </div>
-        <nav class="month-jump" aria-label="Months">
+        <nav class="month-jump" aria-label="{{ __('pages.common.months') }}">
             @foreach ($months as $label => $monthSongs)
                 <a href="#month-{{ \Illuminate\Support\Str::slug($label) }}">{{ $label }}</a>
             @endforeach
@@ -59,9 +59,9 @@
 
     <section class="section" id="album">
         <div class="section-head">
-            <p class="kicker">The Big Cheese Album</p>
-            <h2>Seven songs, highlighted.</h2>
-            <p>Own song album: The Big Cheese Album. Seven tracks from across the label, held up as one listen.</p>
+            <p class="kicker">{{ __('pages.music.album_kicker') }}</p>
+            <h2>{{ __('pages.music.album_title') }}</h2>
+            <p>{{ __('pages.music.album_text') }}</p>
         </div>
         <div class="sleeve">
             <ol>
@@ -69,7 +69,7 @@
                     <li>
                         <span>{{ str_pad((string) $song->highlight_position, 2, '0', STR_PAD_LEFT) }}</span>
                         <a href="{{ route('music.show', $song) }}">{{ $song->title }} <small>{{ $song->group->name }}</small></a>
-                        <a href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">Listen</a>
+                        <a href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.listen') }}</a>
                     </li>
                 @endforeach
             </ol>
@@ -78,17 +78,17 @@
 
     <section class="section" id="credits">
         <div class="section-head">
-            <p class="kicker">Original songs</p>
-            <h2>Highlights, with credits.</h2>
-            <p>Songwriter, producer, and recording credits appear with each original. Names show as soon as BCRL confirms them.</p>
+            <p class="kicker">{{ __('pages.music.credits_kicker') }}</p>
+            <h2>{{ __('pages.music.credits_title') }}</h2>
+            <p>{{ __('pages.music.credits_text') }}</p>
         </div>
         <div class="content-box credit-box">
             <div class="credit-list" role="table" aria-label="Song credits">
                 <div class="credit credit-head" role="row">
-                    <span role="columnheader">Artist / Date</span>
-                    <span role="columnheader">Song</span>
-                    <span role="columnheader">Role</span>
-                    <span role="columnheader">Credit</span>
+                    <span role="columnheader">{{ __('pages.music.credit_artist') }}</span>
+                    <span role="columnheader">{{ __('pages.music.credit_song') }}</span>
+                    <span role="columnheader">{{ __('pages.music.credit_role') }}</span>
+                    <span role="columnheader">{{ __('pages.music.credit_name') }}</span>
                 </div>
                 @foreach ($songs as $song)
                     <article class="credit" role="row">
@@ -96,7 +96,7 @@
                         <div class="credit-song" role="cell">
                             <h3><a href="{{ route('music.show', $song) }}">{{ $song->title }}</a></h3>
                             <p>{{ $song->description }}</p>
-                            <a class="text-link credit-listen-mobile" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">Listen here</a>
+                            <a class="text-link credit-listen-mobile" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.listen_here') }}</a>
                         </div>
                         <dl class="credit-roles" role="cell">
                             @foreach ($song->credits() as $role => $name)
@@ -107,9 +107,9 @@
                         </dl>
                         <div class="credit-values" role="cell">
                             @foreach ($song->credits() as $role => $name)
-                                <p class="{{ $name ? '' : 'pending' }}">{{ $name ?: 'To be credited' }}</p>
+                                <p class="{{ $name ? '' : 'pending' }}">{{ $name ?: __('pages.common.to_be_credited') }}</p>
                             @endforeach
-                            <a class="text-link" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">Listen here</a>
+                            <a class="text-link" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.listen_here') }}</a>
                         </div>
                     </article>
                 @endforeach
@@ -119,26 +119,26 @@
 
     <section class="section">
         <div class="section-head">
-            <p class="kicker">Label life</p>
-            <h2>Collaborations, gatherings, programs, and achievements.</h2>
-            <p>Stories from events, joint projects, programs, and milestones are published as they happen.</p>
+            <p class="kicker">{{ __('pages.music.label_kicker') }}</p>
+            <h2>{{ __('pages.music.label_title') }}</h2>
+            <p>{{ __('pages.music.label_text') }}</p>
         </div>
         <div class="chips">
-            @foreach (['Events & Collaborations', 'BCRL Milestones', 'Artist Activities', 'Behind the Scenes'] as $category)
-                <a href="{{ route('news.index', ['category' => $category]) }}">{{ $category }}</a>
+            @foreach (\App\Support\LocaleLabels::musicStoryCategories() as $category)
+                <a href="{{ route('news.index', ['category' => $category]) }}">{{ \App\Support\LocaleLabels::musicChipLabel($category) }}</a>
             @endforeach
         </div>
         <div class="story-grid news-grid" style="margin-top:16px">
             @forelse ($stories as $post)
                 <article class="news-card">
-                    <p class="meta">{{ $post->category }}</p>
+                    <p class="meta">{{ \App\Support\LocaleLabels::newsCategory($post->category) }}</p>
                     <h3><a href="{{ route('news.show', $post) }}">{{ $post->title }}</a></h3>
                     <p>{{ $post->excerpt }}</p>
                 </article>
             @empty
                 <article class="empty-card">
-                    <h3>The next gathering will be written up here.</h3>
-                    <p>When BCRL shares an event, a program, an award, or a collaboration, it will land in News.</p>
+                    <h3>{{ __('pages.music.gathering_empty_title') }}</h3>
+                    <p>{{ __('pages.music.gathering_empty_text') }}</p>
                 </article>
             @endforelse
         </div>
@@ -146,9 +146,9 @@
 
     <section class="section">
         <div class="section-head">
-            <p class="kicker">Interviews</p>
-            <h2>BCRL, on video.</h2>
-            <p>Interviews are linked from YouTube and play on this page.</p>
+            <p class="kicker">{{ __('pages.music.interviews_kicker') }}</p>
+            <h2>{{ __('pages.music.interviews_title') }}</h2>
+            <p>{{ __('pages.music.interviews_text') }}</p>
         </div>
         @forelse ($interviews as $post)
             <article class="news-card">
@@ -160,8 +160,8 @@
             </article>
         @empty
             <article class="empty-card">
-                <h3>The first interview will be embedded here.</h3>
-                <p>When BCRL publishes an interview on YouTube, the film will play in this section.</p>
+                <h3>{{ __('pages.music.interview_empty_title') }}</h3>
+                <p>{{ __('pages.music.interview_empty_text') }}</p>
             </article>
         @endforelse
     </section>

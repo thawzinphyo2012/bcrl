@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $group->name)
-@section('description', $group->name.' — '.$group->concept.'. '.$group->summary)
+@section('description', $group->name.' — '.$group->localizedConcept().'. '.$group->localizedSummary())
 
 @section('content')
     <section class="section">
@@ -14,24 +14,24 @@
                 @endif
             </div>
             <div>
-                <p class="kicker">Group 0{{ $group->sort_order }}</p>
+                <p class="kicker">{{ __('pages.common.group', ['no' => str_pad((string) $group->sort_order, 2, '0', STR_PAD_LEFT)]) }}</p>
                 <h1>{{ $group->name }}</h1>
-                <p>{{ $group->concept }}</p>
-                <p>{{ $group->members->count() }} members · {{ $group->genre }}</p>
+                <p>{{ $group->localizedConcept() }}</p>
+                <p>{{ __('pages.common.members_genre', ['count' => $group->members->count(), 'genre' => $group->localizedGenre()]) }}</p>
                 <div class="actions">
-                    <a class="btn btn-gold" href="{{ $group->telegram_url }}" target="_blank" rel="noopener noreferrer">Official channel</a>
-                    <a class="btn btn-line" href="{{ route('artists.index') }}">All artists</a>
+                    <a class="btn btn-gold" href="{{ $group->telegram_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.official_channel') }}</a>
+                    <a class="btn btn-line" href="{{ route('artists.index') }}">{{ __('pages.common.all_artists') }}</a>
                 </div>
             </div>
         </header>
-        <p class="lede" style="margin-top:18px">{{ $group->summary }}</p>
+        <p class="lede" style="margin-top:18px">{{ $group->localizedSummary() }}</p>
     </section>
 
     <section class="section">
         <div class="section-head">
-            <p class="kicker">Member profiles</p>
-            <h2>The people inside {{ $group->name }}.</h2>
-            <p>{{ $group->members->count() }} members of {{ $group->name }}.</p>
+            <p class="kicker">{{ __('pages.artist.members_kicker') }}</p>
+            <h2>{{ __('pages.artist.members_title', ['name' => $group->name]) }}</h2>
+            <p>{{ __('pages.common.members_of', ['count' => $group->members->count(), 'name' => $group->name]) }}</p>
         </div>
         <ul class="member-grid" style="{{ $group->bandStyle() }}">
             @foreach ($group->members as $member)
@@ -44,8 +44,8 @@
                         @endif
                     </div>
                     <h3>{{ $member->name }}</h3>
-                    @if ($member->bio)
-                        <p>{{ $member->bio }}</p>
+                    @if ($member->localizedBio())
+                        <p>{{ $member->localizedBio() }}</p>
                     @endif
                 </li>
             @endforeach
@@ -54,8 +54,8 @@
 
     <section class="section">
         <div class="section-head">
-            <p class="kicker">Latest songs</p>
-            <h2>Lyrics videos.</h2>
+            <p class="kicker">{{ __('pages.artist.songs_kicker') }}</p>
+            <h2>{{ __('pages.artist.songs_title') }}</h2>
         </div>
         <div class="poster-grid">
             @foreach ($group->songs as $song)

@@ -27,16 +27,16 @@ return [
     ],
 
     'interests' => [
-        'singing' => 'Singing / သီဆိုခြင်း',
-        'creating' => 'Creating music / ဂီတဖန်တီးခြင်း',
-        'both' => 'Both / နှစ်ခုလုံး',
-        'exploring' => 'Still exploring / စူးစမ်းနေဆဲ',
+        'singing' => 'Singing',
+        'creating' => 'Creating music',
+        'both' => 'Both',
+        'exploring' => 'Still exploring',
     ],
 
     'experiences' => [
-        'new' => 'New to singing / သီဆိုခြင်း အသစ်စတင်သူ',
-        'some' => 'Some experience / အတွေ့အကြုံ အနည်းငယ်ရှိ',
-        'regular' => 'I perform regularly / ပုံမှန် ဖျော်ဖြေနေသူ',
+        'new' => 'New to singing',
+        'some' => 'Some experience',
+        'regular' => 'I perform regularly',
     ],
 
     'services' => [

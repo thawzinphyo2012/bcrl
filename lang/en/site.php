@@ -123,4 +123,13 @@ return [
 
     'skip' => 'Skip to content',
     'back_top' => 'Back to top',
+
+    'motto' => 'Create with Passion. Big Potential with Big Cheese.',
+
+    'ticker' => [
+        'Create with Passion. Big Potential with Big Cheese.',
+        'Big Cheese Record Label',
+        'Create with Passion',
+        'Big Potential with Big Cheese',
+    ],
 ];

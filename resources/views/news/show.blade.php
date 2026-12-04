@@ -5,7 +5,7 @@
 
 @section('content')
     <article class="section legal">
-        <p class="kicker"><a href="{{ route('news.index') }}">News</a> · {{ $post->category }}</p>
+        <p class="kicker"><a href="{{ route('news.index') }}">{{ __('pages.news.title') }}</a> · {{ \App\Support\LocaleLabels::newsCategory($post->category) }}</p>
         <h1>{{ $post->title }}</h1>
         <p class="meta">{{ $post->published_at->format('j F Y') }}</p>
         @foreach ($post->paragraphs() as $paragraph)
@@ -19,12 +19,12 @@
     @if ($others->isNotEmpty())
         <section class="section">
             <div class="section-head">
-                <h2>More news</h2>
+                <h2>{{ __('pages.common.more_news') }}</h2>
             </div>
             <div class="news-grid">
                 @foreach ($others as $other)
                     <article class="news-card">
-                        <p class="meta">{{ $other->category }}</p>
+                        <p class="meta">{{ \App\Support\LocaleLabels::newsCategory($other->category) }}</p>
                         <h3><a href="{{ route('news.show', $other) }}">{{ $other->title }}</a></h3>
                     </article>
                 @endforeach

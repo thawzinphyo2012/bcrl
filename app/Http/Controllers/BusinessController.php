@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreInquiryRequest;
 use App\Models\PartnershipInquiry;
+use App\Support\LocalizedCatalog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -11,7 +12,9 @@ class BusinessController extends Controller
 {
     public function index(): View
     {
-        return view('business');
+        return view('business', [
+            'services' => LocalizedCatalog::services(),
+        ]);
     }
 
     public function store(StoreInquiryRequest $request): RedirectResponse
@@ -27,6 +30,6 @@ class BusinessController extends Controller
 
         return redirect()
             ->route('business.index')
-            ->with('status', 'Thank you. The BCRL team has your inquiry and will reply if there is a fit.');
+            ->with('status', __('pages.business.received'));
     }
 }

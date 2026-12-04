@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\LocalizedCatalog;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -32,6 +33,21 @@ class Group extends Model
     public function songs(): HasMany
     {
         return $this->hasMany(Song::class)->orderByDesc('released_on');
+    }
+
+    public function localizedConcept(): string
+    {
+        return LocalizedCatalog::group($this, 'concept');
+    }
+
+    public function localizedGenre(): string
+    {
+        return LocalizedCatalog::group($this, 'genre');
+    }
+
+    public function localizedSummary(): string
+    {
+        return LocalizedCatalog::group($this, 'summary');
     }
 
     public function bandStyle(): string

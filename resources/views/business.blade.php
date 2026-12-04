@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Business')
-@section('description', 'Music production, vocal services, artist collaboration, and brand partnerships with Big Cheese Record Label.')
+@section('title', __('pages.business.title'))
+@section('description', __('pages.business.meta'))
 
 @php
     $serviceImages = [
@@ -21,16 +21,16 @@
         </div>
         <p class="hero-watermark" aria-hidden="true">STUDIO</p>
         <div class="about-hero-copy">
-            <p class="kicker">06 — Business</p>
-            <h1>Let’s create something meaningful.</h1>
-            <p class="lede">BCRL welcomes creative collaborations and partnerships that share our commitment to quality, originality, and meaningful artistic expression.</p>
-            <p>We aim to connect artists, producers, brands, creators, and organizations to develop music, creative projects, and opportunities that create value for both our partners and our audiences.</p>
+            <p class="kicker">{{ __('pages.business.kicker') }}</p>
+            <h1>{{ __('pages.business.heading') }}</h1>
+            <p class="lede">{{ __('pages.business.lede') }}</p>
+            <p>{{ __('pages.business.lede_2') }}</p>
         </div>
     </header>
 
     <section class="section">
         <div class="service-grid about-pillars">
-            @foreach (config('bcrl.services') as $key => $service)
+            @foreach ($services as $key => $service)
                 <article class="service glow-card about-pillar">
                     @if (! empty($serviceImages[$key]))
                         <div class="about-pillar-media">
@@ -46,9 +46,9 @@
 
     <section class="section" id="inquire">
         <div class="section-head">
-            <p class="kicker">For business inquiries</p>
-            <h2>Music projects, brand collaborations, or partnership proposals.</h2>
-            <p>Connect with the team. This note is read by BCRL. It is a proposal, not a confirmed project.</p>
+            <p class="kicker">{{ __('pages.business.inquire_kicker') }}</p>
+            <h2>{{ __('pages.business.inquire_title') }}</h2>
+            <p>{{ __('pages.business.inquire_text') }}</p>
         </div>
         <form class="form" method="POST" action="{{ route('business.store') }}">
             @csrf
@@ -58,42 +58,42 @@
             </div>
             <div class="form-grid">
                 <label class="field">
-                    <span>Name</span>
+                    <span>{{ __('pages.business.name') }}</span>
                     <input name="name" value="{{ old('name') }}" required maxlength="120" autocomplete="name">
                     @error('name') <p class="field-error">{{ $message }}</p> @enderror
                 </label>
                 <label class="field">
-                    <span>Organization</span>
+                    <span>{{ __('pages.business.organization') }}</span>
                     <input name="organization" value="{{ old('organization') }}" maxlength="160">
                     @error('organization') <p class="field-error">{{ $message }}</p> @enderror
                 </label>
                 <label class="field">
-                    <span>Email</span>
+                    <span>{{ __('pages.business.email') }}</span>
                     <input name="email" type="email" value="{{ old('email') }}" required maxlength="160" autocomplete="email">
                     @error('email') <p class="field-error">{{ $message }}</p> @enderror
                 </label>
                 <label class="field">
-                    <span>Phone or Telegram</span>
+                    <span>{{ __('pages.business.phone') }}</span>
                     <input name="phone" value="{{ old('phone') }}" maxlength="160">
                     @error('phone') <p class="field-error">{{ $message }}</p> @enderror
                 </label>
                 <label class="field wide">
-                    <span>What are you exploring?</span>
+                    <span>{{ __('pages.business.service') }}</span>
                     <select name="service" required>
-                        <option value="" @selected(old('service') === null) disabled>Choose a service</option>
-                        @foreach (config('bcrl.services') as $value => $service)
+                        <option value="" @selected(old('service') === null) disabled>{{ __('pages.common.choose_service') }}</option>
+                        @foreach ($services as $value => $service)
                             <option value="{{ $value }}" @selected(old('service') === $value)>{{ $service['title'] }}</option>
                         @endforeach
                     </select>
                     @error('service') <p class="field-error">{{ $message }}</p> @enderror
                 </label>
                 <label class="field wide">
-                    <span>Your proposal</span>
+                    <span>{{ __('pages.business.message') }}</span>
                     <textarea name="message" required minlength="20" maxlength="3000">{{ old('message') }}</textarea>
                     @error('message') <p class="field-error">{{ $message }}</p> @enderror
                 </label>
             </div>
-            <button class="btn btn-ink" type="submit">Send to BCRL</button>
+            <button class="btn btn-ink" type="submit">{{ __('pages.common.send_bcrl') }}</button>
         </form>
     </section>
 @endsection

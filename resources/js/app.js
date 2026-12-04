@@ -387,3 +387,79 @@ bindMagneticButtons();
 bindScrollChrome();
 bindCursorGlow();
 bindShineSweep();
+bindFaqAccordion();
+
+function bindFaqAccordion() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let supportsDetailsContent = false;
+    try {
+        supportsDetailsContent = CSS.supports('selector(details::details-content)');
+    } catch (e) {
+        supportsDetailsContent = false;
+    }
+
+    if (reduceMotion || supportsDetailsContent) {
+        return;
+    }
+
+    document.querySelectorAll('.faq details').forEach((details) => {
+        const summary = details.querySelector('summary');
+        const panel = details.querySelector('.faq-panel');
+
+        if (!summary || !panel) {
+            return;
+        }
+
+        summary.addEventListener('click', (event) => {
+            event.preventDefault();
+
+            if (details.open) {
+                const height = panel.scrollHeight;
+                panel.style.overflow = 'hidden';
+                panel.style.height = `${height}px`;
+                panel.style.opacity = '1';
+                void panel.offsetHeight;
+                panel.style.transition = 'height 0.35s ease, opacity 0.22s ease';
+                panel.style.height = '0px';
+                panel.style.opacity = '0';
+
+                const onEnd = (e) => {
+                    if (e.propertyName !== 'height') {
+                        return;
+                    }
+                    panel.removeEventListener('transitionend', onEnd);
+                    details.open = false;
+                    panel.style.height = '';
+                    panel.style.opacity = '';
+                    panel.style.overflow = '';
+                    panel.style.transition = '';
+                };
+
+                panel.addEventListener('transitionend', onEnd);
+                return;
+            }
+
+            details.open = true;
+            panel.style.overflow = 'hidden';
+            panel.style.height = '0px';
+            panel.style.opacity = '0';
+            void panel.offsetHeight;
+            panel.style.transition = 'height 0.35s ease, opacity 0.28s ease';
+            panel.style.height = `${panel.scrollHeight}px`;
+            panel.style.opacity = '1';
+
+            const onEnd = (e) => {
+                if (e.propertyName !== 'height') {
+                    return;
+                }
+                panel.removeEventListener('transitionend', onEnd);
+                panel.style.height = 'auto';
+                panel.style.overflow = '';
+                panel.style.transition = '';
+            };
+
+            panel.addEventListener('transitionend', onEnd);
+        });
+    });
+}
