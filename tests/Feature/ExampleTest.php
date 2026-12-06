@@ -108,6 +108,16 @@ class ExampleTest extends TestCase
             ->assertSee('Admin dashboard');
     }
 
+    public function test_admin_visiting_member_dashboard_is_sent_to_admin_panel(): void
+    {
+        $this->seed();
+        $user = User::where('email', 'studio@bcrl.local')->firstOrFail();
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertRedirect(route('admin.dashboard'));
+    }
+
     public function test_the_admin_user_can_create_a_group(): void
     {
         $this->seed();

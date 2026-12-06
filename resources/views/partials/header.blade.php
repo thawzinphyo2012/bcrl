@@ -10,7 +10,11 @@
     ];
 
     if (auth()->check()) {
-        $links[] = ['route' => 'dashboard', 'match' => 'dashboard', 'no' => '08', 'label' => __('site.nav.dashboard')];
+        if (auth()->user()->is_admin) {
+            $links[] = ['route' => 'admin.dashboard', 'match' => 'admin.*', 'no' => '08', 'label' => __('site.nav.dashboard')];
+        } else {
+            $links[] = ['route' => 'dashboard', 'match' => 'dashboard', 'no' => '08', 'label' => __('site.nav.dashboard')];
+        }
     } else {
         $links[] = ['route' => 'login', 'match' => 'login', 'no' => '08', 'label' => __('site.nav.account')];
     }
@@ -43,7 +47,7 @@
         </form>
 
         @auth
-            <a class="lang-pill auth-pill" href="{{ route('dashboard') }}">{{ __('site.nav.dashboard') }}</a>
+            <a class="lang-pill auth-pill" href="{{ auth()->user()->is_admin ? route('admin.dashboard') : route('dashboard') }}">{{ __('site.nav.dashboard') }}</a>
         @else
             <a class="lang-pill auth-pill" href="{{ route('login') }}">{{ __('site.nav.account') }}</a>
         @endauth
