@@ -20,9 +20,12 @@
     }
 
     $locale = app()->getLocale();
-    $localeCycle = ['en' => 'my', 'my' => 'zh', 'zh' => 'en'];
-    $nextLocale = $localeCycle[$locale] ?? 'en';
-    $nextLocaleLabel = __('site.lang.'.$nextLocale);
+    $localeOptions = [
+        'en' => __('site.lang.en'),
+        'my' => __('site.lang.my'),
+        'zh' => __('site.lang.zh'),
+    ];
+    $currentLocaleLabel = $localeOptions[$locale] ?? $localeOptions['en'];
 @endphp
 
 <header class="site-header">
@@ -38,13 +41,35 @@
             <span data-theme-icon aria-hidden="true">☀</span>
         </button>
 
-        <form method="POST" action="{{ route('locale.update') }}" class="lang-form">
-            @csrf
-            <input type="hidden" name="locale" value="{{ $nextLocale }}">
-            <button class="lang-pill" type="submit" aria-label="{{ __('site.lang.switch') }}" title="{{ __('site.lang.switch') }}: {{ $nextLocaleLabel }}">
-                {{ $nextLocaleLabel }}
+        <div class="lang-menu" data-lang-menu>
+            <button
+                class="lang-pill"
+                type="button"
+                data-lang-toggle
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-controls="lang-menu-list"
+                aria-label="{{ __('site.lang.switch') }}"
+                title="{{ __('site.lang.switch') }}"
+            >
+                <span data-lang-current>{{ $currentLocaleLabel }}</span>
+                <span class="lang-chevron" aria-hidden="true"></span>
             </button>
-        </form>
+            <div class="lang-dropdown" id="lang-menu-list" role="listbox" data-lang-panel>
+                @foreach ($localeOptions as $code => $label)
+                    <form method="POST" action="{{ route('locale.update') }}" class="lang-option-form">
+                        @csrf
+                        <input type="hidden" name="locale" value="{{ $code }}">
+                        <button
+                            class="lang-option {{ $locale === $code ? 'is-active' : '' }}"
+                            type="submit"
+                            role="option"
+                            aria-selected="{{ $locale === $code ? 'true' : 'false' }}"
+                        >{{ $label }}</button>
+                    </form>
+                @endforeach
+            </div>
+        </div>
 
         @auth
             <a class="lang-pill auth-pill" href="{{ auth()->user()->is_admin ? route('admin.dashboard') : route('dashboard') }}">{{ __('site.nav.dashboard') }}</a>

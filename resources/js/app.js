@@ -33,8 +33,54 @@ drawer?.querySelectorAll('nav a').forEach((link) => link.addEventListener('click
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
         setOpen(false);
+        closeLangMenus();
     }
 });
+
+function closeLangMenus() {
+    document.querySelectorAll('[data-lang-menu].is-open').forEach((menu) => {
+        menu.classList.remove('is-open');
+        menu.querySelector('[data-lang-toggle]')?.setAttribute('aria-expanded', 'false');
+    });
+}
+
+function setLangMenuOpen(menu, open) {
+    const toggle = menu.querySelector('[data-lang-toggle]');
+    menu.classList.toggle('is-open', open);
+    toggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function bindLangMenus() {
+    if (document.documentElement.dataset.langMenusBound === '1') {
+        return;
+    }
+    document.documentElement.dataset.langMenusBound = '1';
+
+    document.querySelectorAll('[data-lang-menu]').forEach((menu) => {
+        const toggle = menu.querySelector('[data-lang-toggle]');
+        if (!toggle) {
+            return;
+        }
+
+        toggle.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            const willOpen = !menu.classList.contains('is-open');
+            closeLangMenus();
+            setLangMenuOpen(menu, willOpen);
+        });
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element) || target.closest('[data-lang-menu]')) {
+            return;
+        }
+        closeLangMenus();
+    });
+}
+
+bindLangMenus();
 
 function currentTheme() {
     return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
@@ -397,6 +443,49 @@ function bindFaqAccordion() {
         supportsDetailsContent = CSS.supports('selector(details::details-content)');
     } catch (e) {
         supportsDetailsContent = false;
+    }
+
+    const authPanel = document.querySelector('[data-auth-panel]');
+    if (authPanel) {
+        const tabs = authPanel.querySelectorAll('[data-auth-tab]');
+        const panes = authPanel.querySelectorAll('[data-auth-pane]');
+
+        const setAuthTab = (tab) => {
+            const next = tab === 'register' ? 'register' : 'login';
+            authPanel.setAttribute('data-active', next);
+
+            tabs.forEach((button) => {
+                const active = button.getAttribute('data-auth-tab') === next;
+                button.classList.toggle('is-active', active);
+                button.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+
+            panes.forEach((pane) => {
+                const active = pane.getAttribute('data-auth-pane') === next;
+                pane.classList.toggle('is-active', active);
+                pane.hidden = !active;
+            });
+
+            if (window.location.hash !== `#${next}`) {
+                history.replaceState(null, '', `#${next}`);
+            }
+        };
+
+        tabs.forEach((button) => {
+            button.addEventListener('click', () => setAuthTab(button.getAttribute('data-auth-tab')));
+        });
+
+        const fromHash = window.location.hash.replace('#', '');
+        if (fromHash === 'login' || fromHash === 'register') {
+            setAuthTab(fromHash);
+        }
+
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash === 'login' || hash === 'register') {
+                setAuthTab(hash);
+            }
+        });
     }
 
     if (reduceMotion || supportsDetailsContent) {
