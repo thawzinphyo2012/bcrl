@@ -4,11 +4,20 @@
 @section('description', $song->title.' by '.$song->group->name.'. '.$song->description)
 
 @section('content')
+    @php
+        $showExternalListen = filled($song->listen_url) && (
+            filled($song->video_url)
+                ? $song->listen_url !== $song->video_url
+                : ! $song->youtubeId()
+        );
+        $canPlayOnPage = $song->hasPlayableVideo() || filled($song->audioUrl());
+    @endphp
+
     <article class="section song-page">
         <p class="kicker"><a href="{{ route('music.index') }}">{{ __('pages.music.title') }}</a> · {{ $song->group->name }}</p>
 
         @if ($song->hasPlayableVideo())
-            <div class="song-media" style="{{ $song->group->bandStyle() }}">
+            <div class="song-media" id="song-player" style="{{ $song->group->bandStyle() }}">
                 @if ($song->youtubeId())
                     <iframe
                         class="frame song-frame"
@@ -42,6 +51,24 @@
                         <span>{{ $song->group->name }}</span>
                         <strong>{{ $song->title }}</strong>
                     @endif
+                    @if ($song->audioUrl())
+                        <button
+                            class="cover-play cover-play-btn"
+                            type="button"
+                            data-song-play
+                            aria-label="{{ __('pages.common.play') }}"
+                        ></button>
+                    @elseif ($showExternalListen)
+                        <a
+                            class="cover-play cover-play-btn"
+                            href="{{ $song->listen_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="{{ __('pages.common.open_listen_link') }}"
+                        ></a>
+                    @else
+                        <span class="cover-play" aria-hidden="true"></span>
+                    @endif
                 </div>
             @endunless
             <div class="player">
@@ -49,18 +76,24 @@
                 <p class="meta">{{ __('pages.music.show_meta', ['date' => $song->released_on->format('F Y'), 'genre' => $song->group->genre]) }}</p>
                 <p>{{ $song->description }}</p>
                 @if ($song->audioUrl())
-                    <audio controls preload="metadata" src="{{ $song->audioUrl() }}">
+                    <audio id="song-audio" controls preload="metadata" src="{{ $song->audioUrl() }}">
                         <a href="{{ $song->audioUrl() }}">{{ __('pages.common.play_audio') }}</a>
                     </audio>
                 @endif
-                @php
-                    $showExternalListen = filled($song->listen_url) && (
-                        filled($song->video_url)
-                            ? $song->listen_url !== $song->video_url
-                            : ! $song->youtubeId()
-                    );
-                @endphp
                 <div class="actions">
+                    @if ($canPlayOnPage)
+                        @if ($song->hasPlayableVideo())
+                            <a class="btn btn-gold play-action" href="#song-player">
+                                <span class="play-ico" aria-hidden="true"></span>
+                                {{ __('pages.common.play') }}
+                            </a>
+                        @elseif ($song->audioUrl())
+                            <button class="btn btn-gold play-action" type="button" data-song-play>
+                                <span class="play-ico" aria-hidden="true"></span>
+                                {{ __('pages.common.play') }}
+                            </button>
+                        @endif
+                    @endif
                     @if ($showExternalListen)
                         <a class="btn btn-ink" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.open_listen_link') }}</a>
                     @endif

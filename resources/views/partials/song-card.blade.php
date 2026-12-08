@@ -8,6 +8,7 @@
             <span>{{ $song->group->name }}</span>
             <strong>{{ $song->title }}</strong>
         @endif
+        <span class="cover-play" aria-hidden="true"></span>
     </a>
     <p class="meta">{{ $song->group->name }} · {{ $song->released_on->format('M Y') }}</p>
     <h3><a href="{{ route('music.show', $song) }}">{{ $song->title }}</a></h3>
@@ -16,5 +17,10 @@
             <a href="{{ $song->audioUrl() }}">{{ __('pages.common.play_audio') }}</a>
         </audio>
     @endif
-    <p><a class="text-link" href="{{ route('music.show', $song) }}">{{ __('pages.common.listen_here') }}</a></p>
+    <p>
+        <a class="text-link play-text-link" href="{{ route('music.show', $song) }}">
+            <span class="play-ico" aria-hidden="true"></span>
+            {{ __('pages.common.listen_here') }}
+        </a>
+    </p>
 </article>

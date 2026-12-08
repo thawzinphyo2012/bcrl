@@ -38,7 +38,7 @@
             <label class="admin-field wide">
                 <span>External listen link</span>
                 <input type="url" name="listen_url" value="{{ old('listen_url', $song->listen_url) }}" placeholder="https://t.me/... or Drive">
-                <small class="admin-help">Optional “Open link” button on the song page (Telegram, Drive, etc.).</small>
+                <small class="admin-help">Optional “Open Telegram” button on the song page.</small>
             </label>
             <label class="admin-field wide">
                 <span>Description</span>

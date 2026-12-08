@@ -456,6 +456,25 @@ bindFaqAccordion();
 bindAnimSelects();
 rememberGroupBackOrigin();
 bindSmartBack();
+bindSongPlayTriggers();
+
+function bindSongPlayTriggers() {
+    document.querySelectorAll('[data-song-play]').forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            const audio = document.querySelector('#song-audio, .player audio, .song-page audio');
+            if (!audio) {
+                return;
+            }
+
+            if (audio.paused) {
+                audio.play().catch(() => {});
+            } else {
+                audio.pause();
+            }
+        });
+    });
+}
 
 function normalizePath(pathname) {
     const cleaned = String(pathname || '').replace(/\/+$/, '');
