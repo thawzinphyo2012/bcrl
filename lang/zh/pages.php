@@ -146,6 +146,8 @@ return [
         'kicker' => '05 — 试镜表',
         'heading' => '立即申请。',
         'lede' => '告诉我们你是谁，以及音乐为何对你重要。不必是专业歌手也可迈出这一步。',
+        'section_about' => '关于你',
+        'section_audition' => '你的试镜',
         'full_name' => '姓名',
         'age' => '年龄',
         'city' => '城市',

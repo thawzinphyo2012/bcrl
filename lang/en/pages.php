@@ -146,6 +146,8 @@ return [
         'kicker' => '05 — Audition form',
         'heading' => 'Apply now.',
         'lede' => 'Tell us who you are and why music matters to you. You do not have to be a professional singer to take this step.',
+        'section_about' => 'About you',
+        'section_audition' => 'Your audition',
         'full_name' => 'Full name',
         'age' => 'Age',
         'city' => 'City',

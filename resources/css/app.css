@@ -2007,6 +2007,314 @@ html[lang="zh"] { line-height: 1.7; }
 .field textarea { min-height: 140px; resize: vertical; }
 .check { display: flex; gap: 10px; align-items: flex-start; }
 .field-error { color: #ffb4a2; margin: 0; font-size: 0.92rem; }
+
+/* Apply Now form stage */
+.apply-stage {
+    position: relative;
+    width: min(100% - 32px, 880px);
+    margin: 20px auto 72px;
+    padding: 12px 0 8px;
+    isolation: isolate;
+}
+
+.apply-stage::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 36%;
+    z-index: -1;
+    width: min(96vw, 760px);
+    height: min(70vw, 560px);
+    transform: translate(-50%, -30%);
+    background:
+        radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--gold) 24%, transparent), transparent 64%),
+        radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 55%);
+    filter: blur(10px);
+    pointer-events: none;
+}
+
+.apply-stage-head {
+    text-align: center;
+    max-width: 40rem;
+    margin: 0 auto 28px;
+}
+
+.apply-stage-head .kicker {
+    margin-inline: auto;
+}
+
+.apply-stage-head h1 {
+    margin: 14px 0 12px;
+    font-family: var(--display, var(--serif));
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+.apply-stage-head > p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+
+.apply-form {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    gap: 22px;
+    padding: 28px 28px 26px;
+    border-radius: 30px;
+    border: 1px solid color-mix(in srgb, var(--gold) 36%, var(--line));
+    background:
+        radial-gradient(420px 200px at 8% 0%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 70%),
+        radial-gradient(320px 180px at 100% 100%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 68%),
+        linear-gradient(165deg, rgba(34, 27, 22, 0.96), rgba(10, 8, 7, 0.98));
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(226, 163, 34, 0.08) inset;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.apply-form::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 16%;
+    right: 16%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 70%, transparent), transparent);
+    pointer-events: none;
+}
+
+.apply-form-block {
+    display: grid;
+    gap: 16px;
+    padding: 18px;
+    border-radius: 22px;
+    border: 1px solid rgba(244, 240, 239, 0.08);
+    background: rgba(0, 0, 0, 0.22);
+}
+
+.apply-form-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.apply-form-label span {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.1rem;
+    height: 2.1rem;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.apply-form-label strong {
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.apply-form .form-grid {
+    gap: 16px;
+}
+
+.apply-form .field {
+    gap: 9px;
+}
+
+.apply-form .field > span {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--foam) 90%, transparent);
+}
+
+.apply-form .field > span .note,
+.apply-form .field > span em.note {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.apply-form .field input,
+.apply-form .field textarea,
+.apply-form .field select {
+    min-height: 52px;
+    border-radius: 16px;
+    padding: 0 16px;
+    border: 1px solid rgba(244, 240, 239, 0.16);
+    background: rgba(0, 0, 0, 0.48);
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.apply-form .field textarea {
+    min-height: 150px;
+    padding: 14px 16px;
+    line-height: 1.55;
+}
+
+.apply-form .field select {
+    appearance: none;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+        linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+    background-position:
+        calc(100% - 20px) calc(50% - 2px),
+        calc(100% - 14px) calc(50% - 2px);
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 40px;
+}
+
+.apply-form .field input:hover,
+.apply-form .field textarea:hover,
+.apply-form .field select:hover {
+    border-color: rgba(244, 240, 239, 0.28);
+}
+
+.apply-form .field input:focus,
+.apply-form .field textarea:focus,
+.apply-form .field select:focus {
+    outline: none;
+    border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+    background: rgba(0, 0, 0, 0.58);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 16%, transparent);
+}
+
+.apply-form-foot {
+    display: grid;
+    gap: 16px;
+    padding-top: 4px;
+}
+
+.apply-form .check {
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(244, 240, 239, 0.1);
+    background: rgba(0, 0, 0, 0.28);
+    color: var(--foam);
+    line-height: 1.5;
+}
+
+.apply-form .check input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 2px;
+    accent-color: var(--gold);
+    flex-shrink: 0;
+}
+
+.apply-form .check a {
+    color: var(--gold);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.apply-form .check a:hover {
+    text-decoration: underline;
+}
+
+.apply-submit {
+    width: 100%;
+    min-height: 54px;
+    border-radius: 999px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    box-shadow:
+        0 14px 34px color-mix(in srgb, var(--gold) 36%, transparent),
+        0 1px 0 rgba(255, 255, 255, 0.22) inset;
+}
+
+[data-theme="light"] .apply-stage::before {
+    background:
+        radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 64%),
+        radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 55%);
+}
+
+[data-theme="light"] .apply-form {
+    background:
+        radial-gradient(420px 200px at 8% 0%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%),
+        linear-gradient(165deg, rgba(255, 252, 247, 0.98), rgba(247, 241, 232, 0.99));
+    box-shadow: 0 24px 50px rgba(40, 28, 16, 0.12);
+}
+
+[data-theme="light"] .apply-form-block,
+[data-theme="light"] .apply-form .check {
+    background: rgba(255, 255, 255, 0.55);
+    border-color: rgba(23, 19, 15, 0.08);
+}
+
+[data-theme="light"] .apply-form .field input,
+[data-theme="light"] .apply-form .field textarea,
+[data-theme="light"] .apply-form .field select {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(23, 19, 15, 0.12);
+    color: #17130f;
+}
+
+@media (min-width: 760px) {
+    .apply-form .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .apply-form .form-grid .wide {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 759px) {
+    .apply-stage {
+        width: min(100% - 20px, 880px);
+        margin: 12px auto 48px;
+    }
+
+    .apply-stage-head {
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+    .apply-stage-head .kicker {
+        margin-inline: 0;
+    }
+
+    .apply-form {
+        padding: 20px 16px 18px;
+        border-radius: 24px;
+        gap: 16px;
+    }
+
+    .apply-form-block {
+        padding: 14px;
+        border-radius: 18px;
+        gap: 14px;
+    }
+
+    .apply-form .form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .apply-form .field input,
+    .apply-form .field textarea,
+    .apply-form .field select,
+    .apply-submit {
+        min-height: 48px;
+        font-size: 16px;
+    }
+}
 .honeypot {
     position: absolute;
     left: -9999px;
