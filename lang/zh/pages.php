@@ -15,6 +15,7 @@ return [
         'open_listen_link' => '打开链接',
         'listen' => '收听',
         'play_audio' => '播放音频',
+        'play_video' => '播放视频',
         'apply_now' => '立即申请',
         'to_be_credited' => '待署制作人员',
         'optional' => '选填',

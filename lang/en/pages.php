@@ -15,6 +15,7 @@ return [
         'open_listen_link' => 'Open link',
         'listen' => 'Listen',
         'play_audio' => 'Play audio',
+        'play_video' => 'Play video',
         'apply_now' => 'Apply now',
         'to_be_credited' => 'To be credited',
         'optional' => 'optional',

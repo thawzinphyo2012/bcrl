@@ -87,6 +87,7 @@ class SongController extends Controller
             'title' => ['required', 'string', 'max:160'],
             'slug' => ['nullable', 'string', 'max:180'],
             'listen_url' => ['nullable', 'url', 'max:500'],
+            'video_url' => ['nullable', 'url', 'max:500'],
             'description' => ['required', 'string', 'max:1000'],
             'songwriter' => ['nullable', 'string', 'max:160'],
             'producer' => ['nullable', 'string', 'max:160'],
@@ -97,6 +98,7 @@ class SongController extends Controller
         ]);
 
         $data['listen_url'] = filled($data['listen_url'] ?? null) ? $data['listen_url'] : null;
+        $data['video_url'] = filled($data['video_url'] ?? null) ? $data['video_url'] : null;
 
         return $data;
     }

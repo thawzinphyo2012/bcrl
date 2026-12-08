@@ -31,9 +31,14 @@
                 <input type="date" name="released_on" value="{{ old('released_on', optional($song->released_on)->toDateString() ?? $song->released_on) }}" required>
             </label>
             <label class="admin-field wide">
+                <span>Video URL (YouTube)</span>
+                <input type="url" name="video_url" value="{{ old('video_url', $song->video_url) }}" placeholder="https://www.youtube.com/watch?v=...">
+                <small class="admin-help">Embeds on the song page so visitors can watch and listen on the site. You can also upload <code>public/videos/{slug}.mp4</code>.</small>
+            </label>
+            <label class="admin-field wide">
                 <span>External listen link</span>
-                <input type="url" name="listen_url" value="{{ old('listen_url', $song->listen_url) }}" placeholder="https://t.me/... or YouTube / Drive">
-                <small class="admin-help">Shown on the song page as “Open link”. Leave blank if you only want the on-site song page. Card “Listen here” always opens the song page.</small>
+                <input type="url" name="listen_url" value="{{ old('listen_url', $song->listen_url) }}" placeholder="https://t.me/... or Drive">
+                <small class="admin-help">Optional “Open link” button on the song page (Telegram, Drive, etc.).</small>
             </label>
             <label class="admin-field wide">
                 <span>Description</span>
@@ -64,7 +69,7 @@
                 <input type="number" name="highlight_position" min="1" max="99" value="{{ old('highlight_position', $song->highlight_position) }}">
             </label>
         </div>
-        <p class="admin-help">Poster: <code>public/images/songs/{slug}.jpg</code> · Audio: <code>public/audio/{slug}.mp3</code></p>
+        <p class="admin-help">Poster: <code>public/images/songs/{slug}.jpg</code> · Audio: <code>public/audio/{slug}.mp3</code> · Video: <code>public/videos/{slug}.mp4</code></p>
         <div class="admin-form-actions">
             <button class="admin-btn admin-btn-gold" type="submit">Save song</button>
             <a class="admin-btn admin-btn-line" href="{{ route('admin.songs.index') }}">Cancel</a>

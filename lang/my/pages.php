@@ -15,6 +15,7 @@ return [
         'open_listen_link' => 'လင့်ခ်ဖွင့်ရန်',
         'listen' => 'နားထောင်ရန်',
         'play_audio' => 'အသံ ဖွင့်ရန်',
+        'play_video' => 'ဗီဒီယို ဖွင့်ရန်',
         'apply_now' => 'လျှောက်ထားရန်',
         'to_be_credited' => 'အမည်မပြရသေး',
         'optional' => 'မဖြစ်မနို မဟုတ်',

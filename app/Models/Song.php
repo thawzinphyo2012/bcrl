@@ -12,6 +12,7 @@ class Song extends Model
         'title',
         'slug',
         'listen_url',
+        'video_url',
         'description',
         'songwriter',
         'producer',
@@ -57,6 +58,38 @@ class Song extends Model
         $path = "audio/{$this->slug}.mp3";
 
         return is_file(public_path($path)) ? asset($path) : null;
+    }
+
+    public function localVideoUrl(): ?string
+    {
+        foreach (['mp4', 'webm', 'mov'] as $ext) {
+            $path = "videos/{$this->slug}.{$ext}";
+            if (is_file(public_path($path))) {
+                return asset($path);
+            }
+        }
+
+        return null;
+    }
+
+    public function youtubeId(): ?string
+    {
+        foreach ([$this->video_url, $this->listen_url] as $url) {
+            if (! $url) {
+                continue;
+            }
+
+            if (preg_match('~(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([A-Za-z0-9_-]{11})~', $url, $matches)) {
+                return $matches[1];
+            }
+        }
+
+        return null;
+    }
+
+    public function hasPlayableVideo(): bool
+    {
+        return $this->youtubeId() !== null || $this->localVideoUrl() !== null;
     }
 
     public function credits(): array
