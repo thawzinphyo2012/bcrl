@@ -2991,6 +2991,35 @@ code { font-size: 0.92em; color: var(--gold); }
     gap: 10px;
     margin-bottom: 16px;
 }
+
+.admin-charts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.admin-chart-card {
+    min-width: 0;
+}
+
+.admin-chart-frame {
+    position: relative;
+    height: 260px;
+    margin-top: 4px;
+}
+
+.admin-chart-frame-doughnut {
+    height: 280px;
+}
+
+.admin-chart-wide {
+    grid-column: 1 / -1;
+}
+
+.admin-chart-card .admin-muted {
+    font-size: 0.82rem;
+}
 .admin-stats article {
     background: #12100f;
     border: 1px solid rgba(244, 240, 239, 0.1);
@@ -3351,6 +3380,7 @@ code { font-size: 0.92em; color: var(--gold); }
     }
     .admin-sidebar-head { margin-bottom: 28px; }
     .admin-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .admin-charts { grid-template-columns: 1.15fr 0.85fr; }
     .admin-grid-2 { grid-template-columns: 1fr 1fr; }
     .admin-form-grid { grid-template-columns: 1fr 1fr; }
     .admin-form-grid .wide { grid-column: 1 / -1; }
