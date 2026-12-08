@@ -454,6 +454,75 @@ bindCursorGlow();
 bindShineSweep();
 bindFaqAccordion();
 bindAnimSelects();
+bindAdminNav();
+bindPasswordToggles();
+
+function bindAdminNav() {
+    const drawer = document.querySelector('[data-admin-nav]');
+    const backdrop = document.querySelector('[data-admin-nav-backdrop]');
+    const toggles = document.querySelectorAll('[data-admin-nav-toggle]');
+
+    if (!drawer || !toggles.length) {
+        return;
+    }
+
+    const setOpen = (open) => {
+        drawer.classList.toggle('is-open', open);
+        backdrop?.classList.toggle('is-open', open);
+        if (backdrop) {
+            backdrop.hidden = !open;
+        }
+        document.body.classList.toggle('admin-nav-open', open);
+
+        toggles.forEach((toggle) => {
+            if (toggle.hasAttribute('aria-expanded')) {
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            if (toggle.classList.contains('admin-menu-toggle')) {
+                toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            }
+        });
+    };
+
+    toggles.forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            setOpen(!drawer.classList.contains('is-open'));
+        });
+    });
+
+    backdrop?.addEventListener('click', () => setOpen(false));
+    drawer.querySelectorAll('nav a').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            setOpen(false);
+        }
+    });
+}
+
+function bindPasswordToggles() {
+    document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+        if (button.dataset.passwordBound === '1') {
+            return;
+        }
+        button.dataset.passwordBound = '1';
+
+        const field = button.closest('.password-field');
+        const input = field?.querySelector('[data-password-input], input[type="password"], input[type="text"]');
+        if (!input) {
+            return;
+        }
+
+        button.addEventListener('click', () => {
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            button.setAttribute('aria-pressed', show ? 'true' : 'false');
+            button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        });
+    });
+}
 rememberGroupBackOrigin();
 bindSmartBack();
 bindSongPlayTriggers();

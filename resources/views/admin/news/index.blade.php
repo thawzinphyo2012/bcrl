@@ -13,7 +13,7 @@
         <div class="admin-table-wrap">
             <table class="admin-table">
                 <thead>
-                    <tr><th>Title</th><th>Category</th><th>Published</th><th></th></tr>
+                    <tr><th>Title</th><th>Category</th><th>Published</th><th class="admin-col-actions">Actions</th></tr>
                 </thead>
                 <tbody>
                     @forelse ($posts as $post)
@@ -25,12 +25,12 @@
                             <td>{{ $post->category }}</td>
                             <td>{{ $post->published_at->format('Y-m-d H:i') }}</td>
                             <td class="admin-actions">
-                                <a href="{{ route('news.show', $post) }}" target="_blank">View</a>
-                                <a href="{{ route('admin.news.edit', $post) }}">Edit</a>
+                                <a class="admin-action" href="{{ route('news.show', $post) }}" target="_blank">View</a>
+                                <a class="admin-action" href="{{ route('admin.news.edit', $post) }}">Edit</a>
                                 <form method="POST" action="{{ route('admin.news.destroy', $post) }}" onsubmit="return confirm('Delete this post?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit">Delete</button>
+                                    <button class="admin-action admin-action-danger" type="submit">Delete</button>
                                 </form>
                             </td>
                         </tr>

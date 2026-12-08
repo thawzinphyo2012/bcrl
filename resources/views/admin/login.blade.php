@@ -30,7 +30,12 @@
                 </label>
                 <label class="admin-field">
                     <span>Password</span>
-                    <input type="password" name="password" required autocomplete="current-password">
+                    <div class="password-field">
+                        <input type="password" name="password" required autocomplete="current-password" data-password-input>
+                        <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">
+                            <span class="password-toggle-icon" aria-hidden="true"></span>
+                        </button>
+                    </div>
                 </label>
                 <label class="admin-check">
                     <input type="checkbox" name="remember" value="1">

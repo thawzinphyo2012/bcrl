@@ -14,13 +14,21 @@
     ];
 @endphp
 
-<aside class="admin-sidebar">
-    @include('partials.brand', [
-        'href' => route('admin.dashboard'),
-        'size' => 40,
-        'subtitle' => 'Admin',
-        'markClass' => 'mark-header',
-    ])
+<aside class="admin-sidebar" id="admin-sidebar" data-admin-nav>
+    <div class="admin-sidebar-head">
+        @include('partials.brand', [
+            'href' => route('admin.dashboard'),
+            'size' => 40,
+            'subtitle' => 'Admin',
+            'markClass' => 'mark-header',
+        ])
+        <button
+            class="admin-menu-close"
+            type="button"
+            data-admin-nav-toggle
+            aria-label="Close menu"
+        >×</button>
+    </div>
     <nav aria-label="Admin">
         @foreach ($links as $link)
             <a href="{{ route($link['route']) }}" @if (request()->routeIs($link['match'])) aria-current="page" @endif>

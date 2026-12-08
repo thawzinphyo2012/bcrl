@@ -7,7 +7,7 @@
 @section('content')
     <div class="admin-toolbar">
         <form method="GET" class="admin-inline">
-            <select name="group" onchange="this.form.submit()">
+            <select name="group" data-anim-select onchange="this.form.submit()">
                 <option value="">All groups</option>
                 @foreach ($groups as $group)
                     <option value="{{ $group->id }}" @selected($groupId === $group->id)>{{ $group->name }}</option>
@@ -20,7 +20,7 @@
         <div class="admin-table-wrap">
             <table class="admin-table">
                 <thead>
-                    <tr><th>#</th><th>Name</th><th>Group</th><th>Bio</th><th></th></tr>
+                    <tr><th>#</th><th>Name</th><th>Group</th><th>Bio</th><th class="admin-col-actions">Actions</th></tr>
                 </thead>
                 <tbody>
                     @forelse ($members as $member)
@@ -33,11 +33,11 @@
                             <td>{{ $member->group->name }}</td>
                             <td>{{ \Illuminate\Support\Str::limit($member->bio, 60) ?: '—' }}</td>
                             <td class="admin-actions">
-                                <a href="{{ route('admin.members.edit', $member) }}">Edit</a>
+                                <a class="admin-action" href="{{ route('admin.members.edit', $member) }}">Edit</a>
                                 <form method="POST" action="{{ route('admin.members.destroy', $member) }}" onsubmit="return confirm('Delete this member?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit">Delete</button>
+                                    <button class="admin-action admin-action-danger" type="submit">Delete</button>
                                 </form>
                             </td>
                         </tr>

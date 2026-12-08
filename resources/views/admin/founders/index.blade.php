@@ -13,7 +13,7 @@
         <div class="admin-table-wrap">
             <table class="admin-table">
                 <thead>
-                    <tr><th>#</th><th>Name</th><th>Role</th><th></th></tr>
+                    <tr><th>#</th><th>Name</th><th>Role</th><th class="admin-col-actions">Actions</th></tr>
                 </thead>
                 <tbody>
                     @foreach ($founders as $founder)
@@ -22,11 +22,11 @@
                             <td><strong>{{ $founder->name }}</strong></td>
                             <td>{{ $founder->role }}</td>
                             <td class="admin-actions">
-                                <a href="{{ route('admin.founders.edit', $founder) }}">Edit</a>
+                                <a class="admin-action" href="{{ route('admin.founders.edit', $founder) }}">Edit</a>
                                 <form method="POST" action="{{ route('admin.founders.destroy', $founder) }}" onsubmit="return confirm('Delete this founder?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit">Delete</button>
+                                    <button class="admin-action admin-action-danger" type="submit">Delete</button>
                                 </form>
                             </td>
                         </tr>

@@ -13,7 +13,7 @@
         <div class="admin-table-wrap">
             <table class="admin-table">
                 <thead>
-                    <tr><th>Name</th><th>Group</th><th>Quote</th><th></th></tr>
+                    <tr><th>Name</th><th>Group</th><th>Quote</th><th class="admin-col-actions">Actions</th></tr>
                 </thead>
                 <tbody>
                     @forelse ($reviews as $review)
@@ -22,11 +22,11 @@
                             <td>{{ $review->group_name }}</td>
                             <td>{{ \Illuminate\Support\Str::limit($review->quote, 80) }}</td>
                             <td class="admin-actions">
-                                <a href="{{ route('admin.reviews.edit', $review) }}">Edit</a>
+                                <a class="admin-action" href="{{ route('admin.reviews.edit', $review) }}">Edit</a>
                                 <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" onsubmit="return confirm('Remove this review?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit">Delete</button>
+                                    <button class="admin-action admin-action-danger" type="submit">Delete</button>
                                 </form>
                             </td>
                         </tr>

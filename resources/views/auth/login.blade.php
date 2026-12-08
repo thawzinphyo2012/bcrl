@@ -57,7 +57,12 @@
                 </label>
                 <label class="field">
                     <span>{{ __('site.auth.password') }}</span>
-                    <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+                    <div class="password-field">
+                        <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••" data-password-input>
+                        <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">
+                            <span class="password-toggle-icon" aria-hidden="true"></span>
+                        </button>
+                    </div>
                 </label>
                 <label class="check">
                     <input type="checkbox" name="remember" value="1">
@@ -92,11 +97,21 @@
                 </label>
                 <label class="field">
                     <span>{{ __('site.auth.password') }}</span>
-                    <input type="password" name="password" required autocomplete="new-password" placeholder="••••••••">
+                    <div class="password-field">
+                        <input type="password" name="password" required autocomplete="new-password" placeholder="••••••••" data-password-input>
+                        <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">
+                            <span class="password-toggle-icon" aria-hidden="true"></span>
+                        </button>
+                    </div>
                 </label>
                 <label class="field">
                     <span>{{ __('site.auth.password_confirm') }}</span>
-                    <input type="password" name="password_confirmation" required autocomplete="new-password" placeholder="••••••••">
+                    <div class="password-field">
+                        <input type="password" name="password_confirmation" required autocomplete="new-password" placeholder="••••••••" data-password-input>
+                        <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">
+                            <span class="password-toggle-icon" aria-hidden="true"></span>
+                        </button>
+                    </div>
                 </label>
                 @if ($errors->any() && old('name') !== null)
                     <p class="field-error">{{ $errors->first() }}</p>

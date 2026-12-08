@@ -12,13 +12,26 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="admin-body">
+    <div class="admin-nav-backdrop" data-admin-nav-backdrop hidden></div>
     <div class="admin-shell">
         @include('admin.partials.sidebar')
         <div class="admin-main">
             <header class="admin-top">
-                <div>
-                    <p class="admin-kicker">@yield('kicker', 'Admin')</p>
-                    <h1>@yield('heading', 'Dashboard')</h1>
+                <div class="admin-top-lead">
+                    <button
+                        class="admin-menu-toggle"
+                        type="button"
+                        data-admin-nav-toggle
+                        aria-expanded="false"
+                        aria-controls="admin-sidebar"
+                        aria-label="Open menu"
+                    >
+                        <span class="admin-menu-bars" aria-hidden="true"></span>
+                    </button>
+                    <div>
+                        <p class="admin-kicker">@yield('kicker', 'Admin')</p>
+                        <h1>@yield('heading', 'Dashboard')</h1>
+                    </div>
                 </div>
                 <div class="admin-top-actions">
                     <a class="admin-btn admin-btn-line" href="{{ route('home') }}" target="_blank" rel="noopener">View site</a>
@@ -28,7 +41,6 @@
                     </form>
                 </div>
             </header>
-            @include('admin.partials.mobile-nav')
 
             @if (session('status'))
                 <div class="admin-flash" role="status">{{ session('status') }}</div>

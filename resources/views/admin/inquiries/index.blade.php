@@ -17,7 +17,7 @@
         <div class="admin-table-wrap">
             <table class="admin-table">
                 <thead>
-                    <tr><th>Name</th><th>Organization</th><th>Service</th><th>Status</th><th>Submitted</th><th></th></tr>
+                    <tr><th>Name</th><th>Organization</th><th>Service</th><th>Status</th><th>Submitted</th><th class="admin-col-actions">Actions</th></tr>
                 </thead>
                 <tbody>
                     @forelse ($inquiries as $inquiry)
@@ -28,7 +28,7 @@
                             <td><span class="admin-badge">{{ $inquiry->status }}</span></td>
                             <td>{{ $inquiry->created_at->format('Y-m-d H:i') }}</td>
                             <td class="admin-actions">
-                                <a href="{{ route('admin.inquiries.show', $inquiry) }}">Open</a>
+                                <a class="admin-action" href="{{ route('admin.inquiries.show', $inquiry) }}">Open</a>
                             </td>
                         </tr>
                     @empty
