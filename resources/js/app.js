@@ -454,6 +454,80 @@ bindCursorGlow();
 bindShineSweep();
 bindFaqAccordion();
 bindAnimSelects();
+rememberGroupBackOrigin();
+bindSmartBack();
+
+function normalizePath(pathname) {
+    const cleaned = String(pathname || '').replace(/\/+$/, '');
+    return cleaned === '' ? '/' : cleaned;
+}
+
+function rememberGroupBackOrigin() {
+    const path = normalizePath(window.location.pathname);
+    const origin =
+        path === '/' ? 'home' : path === '/artists' ? 'artists' : null;
+
+    document.querySelectorAll('a.band[href]').forEach((link) => {
+        link.addEventListener('click', () => {
+            if (origin) {
+                sessionStorage.setItem('bcrl:group-back', origin);
+            } else {
+                sessionStorage.removeItem('bcrl:group-back');
+            }
+        });
+    });
+}
+
+function bindSmartBack() {
+    document.querySelectorAll('[data-smart-back]').forEach((link) => {
+        const homeUrl = link.dataset.homeUrl;
+        const artistsUrl = link.dataset.artistsUrl || link.getAttribute('href');
+        const homeLabel = link.dataset.homeLabel;
+        const artistsLabel = link.dataset.artistsLabel;
+
+        let target = artistsUrl;
+        let label = artistsLabel;
+        const remembered = sessionStorage.getItem('bcrl:group-back');
+
+        if (remembered === 'home' && homeUrl) {
+            target = homeUrl;
+            label = homeLabel;
+        } else if (remembered === 'artists' && artistsUrl) {
+            target = artistsUrl;
+            label = artistsLabel;
+        } else {
+            try {
+                const referrer = document.referrer ? new URL(document.referrer) : null;
+                if (referrer && referrer.origin === window.location.origin) {
+                    const path = normalizePath(referrer.pathname);
+                    const homePath = homeUrl
+                        ? normalizePath(new URL(homeUrl, window.location.origin).pathname)
+                        : '/';
+                    const artistsPath = artistsUrl
+                        ? normalizePath(new URL(artistsUrl, window.location.origin).pathname)
+                        : '/artists';
+
+                    if (path === homePath) {
+                        target = homeUrl;
+                        label = homeLabel;
+                    } else if (path === artistsPath) {
+                        target = artistsUrl;
+                        label = artistsLabel;
+                    }
+                }
+            } catch {
+                // Keep artists fallback.
+            }
+        }
+
+        if (target) {
+            link.href = target;
+        }
+        if (label) {
+            link.setAttribute('aria-label', label);
+        }
+    });
+}
 
 function bindAnimSelects() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

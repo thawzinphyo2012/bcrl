@@ -9,6 +9,7 @@ return [
         'official_channel' => '官方频道',
         'all_artists' => '全部艺人',
         'back' => '返回',
+        'back_home' => '返回首页',
         'back_artists' => '返回艺人列表',
         'listen_here' => '在此收听',
         'listen' => '收听',

@@ -5,7 +5,16 @@
 
 @section('content')
     <section class="section group-detail">
-        <a class="page-back" href="{{ route('artists.index') }}" aria-label="{{ __('pages.common.back_artists') }}">
+        <a
+            class="page-back"
+            href="{{ route('artists.index') }}"
+            aria-label="{{ __('pages.common.back_artists') }}"
+            data-smart-back
+            data-home-url="{{ route('home') }}"
+            data-artists-url="{{ route('artists.index') }}"
+            data-home-label="{{ __('pages.common.back_home') }}"
+            data-artists-label="{{ __('pages.common.back_artists') }}"
+        >
             <span class="page-back-arrow" aria-hidden="true"></span>
             <span>{{ __('pages.common.back') }}</span>
         </a>
