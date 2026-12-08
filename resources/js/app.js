@@ -38,16 +38,22 @@ document.addEventListener('keydown', (event) => {
 });
 
 function closeLangMenus() {
-    document.querySelectorAll('[data-lang-menu].is-open').forEach((menu) => {
-        menu.classList.remove('is-open');
-        menu.querySelector('[data-lang-toggle]')?.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll('[data-lang-menu]').forEach((menu) => {
+        setLangMenuOpen(menu, false);
     });
 }
 
 function setLangMenuOpen(menu, open) {
     const toggle = menu.querySelector('[data-lang-toggle]');
+    const panel = menu.querySelector('[data-lang-panel]');
+
     menu.classList.toggle('is-open', open);
     toggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+    if (panel) {
+        panel.hidden = !open;
+        panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
 }
 
 function bindLangMenus() {
@@ -62,16 +68,29 @@ function bindLangMenus() {
             return;
         }
 
+        setLangMenuOpen(menu, false);
+
         toggle.addEventListener('click', (event) => {
             event.preventDefault();
             event.stopPropagation();
-            const willOpen = !menu.classList.contains('is-open');
+
+            const isOpen = menu.classList.contains('is-open');
             closeLangMenus();
-            setLangMenuOpen(menu, willOpen);
+            if (!isOpen) {
+                setLangMenuOpen(menu, true);
+            }
         });
     });
 
     document.addEventListener('pointerdown', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element) || target.closest('[data-lang-menu]')) {
+            return;
+        }
+        closeLangMenus();
+    });
+
+    document.addEventListener('click', (event) => {
         const target = event.target;
         if (!(target instanceof Element) || target.closest('[data-lang-menu]')) {
             return;

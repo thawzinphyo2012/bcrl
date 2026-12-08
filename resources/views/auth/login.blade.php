@@ -16,7 +16,7 @@
     </section>
 
     <section class="section auth-section auth-combo">
-        <div class="auth-panel glow-card" data-auth-panel data-active="{{ $authTab }}">
+        <div class="auth-panel" data-auth-panel data-active="{{ $authTab }}">
             <div class="auth-tabs" role="tablist" aria-label="{{ __('site.auth.account_title') }}">
                 <button
                     class="auth-tab {{ $authTab === 'login' ? 'is-active' : '' }}"
@@ -53,11 +53,11 @@
                 <p>{{ __('site.auth.login_text') }}</p>
                 <label class="field">
                     <span>{{ __('site.auth.email') }}</span>
-                    <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email">
+                    <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="you@email.com">
                 </label>
                 <label class="field">
                     <span>{{ __('site.auth.password') }}</span>
-                    <input type="password" name="password" required autocomplete="current-password">
+                    <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
                 </label>
                 <label class="check">
                     <input type="checkbox" name="remember" value="1">
@@ -84,19 +84,19 @@
                 <p>{{ __('site.auth.register_text') }}</p>
                 <label class="field">
                     <span>{{ __('site.auth.name') }}</span>
-                    <input type="text" name="name" value="{{ old('name') }}" required maxlength="80" autocomplete="name">
+                    <input type="text" name="name" value="{{ old('name') }}" required maxlength="80" autocomplete="name" placeholder="Your name">
                 </label>
                 <label class="field">
                     <span>{{ __('site.auth.email') }}</span>
-                    <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email">
+                    <input type="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="you@email.com">
                 </label>
                 <label class="field">
                     <span>{{ __('site.auth.password') }}</span>
-                    <input type="password" name="password" required autocomplete="new-password">
+                    <input type="password" name="password" required autocomplete="new-password" placeholder="••••••••">
                 </label>
                 <label class="field">
                     <span>{{ __('site.auth.password_confirm') }}</span>
-                    <input type="password" name="password_confirmation" required autocomplete="new-password">
+                    <input type="password" name="password_confirmation" required autocomplete="new-password" placeholder="••••••••">
                 </label>
                 @if ($errors->any() && old('name') !== null)
                     <p class="field-error">{{ $errors->first() }}</p>

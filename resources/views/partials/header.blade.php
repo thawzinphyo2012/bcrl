@@ -55,7 +55,7 @@
                 <span data-lang-current>{{ $currentLocaleLabel }}</span>
                 <span class="lang-chevron" aria-hidden="true"></span>
             </button>
-            <div class="lang-dropdown" id="lang-menu-list" role="listbox" data-lang-panel>
+            <div class="lang-dropdown" id="lang-menu-list" role="listbox" data-lang-panel hidden aria-hidden="true">
                 @foreach ($localeOptions as $code => $label)
                     <form method="POST" action="{{ route('locale.update') }}" class="lang-option-form">
                         @csrf
