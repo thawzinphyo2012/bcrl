@@ -16,34 +16,32 @@
     <article class="section song-page">
         <p class="kicker"><a href="{{ route('music.index') }}">{{ __('pages.music.title') }}</a> · {{ $song->group->name }}</p>
 
-        @if ($song->hasPlayableVideo())
-            <div class="song-media" id="song-player" style="{{ $song->group->bandStyle() }}">
-                @if ($song->youtubeId())
-                    <iframe
-                        class="frame song-frame"
-                        src="https://www.youtube-nocookie.com/embed/{{ $song->youtubeId() }}?rel=0"
-                        title="{{ $song->title }}"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    ></iframe>
-                @elseif ($song->localVideoUrl())
-                    <video
-                        class="song-video"
-                        controls
-                        playsinline
-                        preload="metadata"
-                        @if ($song->posterUrl()) poster="{{ $song->posterUrl() }}" @endif
-                        src="{{ $song->localVideoUrl() }}"
-                    >
-                        <a href="{{ $song->localVideoUrl() }}">{{ __('pages.common.play_video') }}</a>
-                    </video>
-                @endif
-            </div>
-        @endif
-
         <div class="song-layout {{ $song->hasPlayableVideo() ? 'has-video' : '' }}">
-            @unless ($song->hasPlayableVideo())
+            @if ($song->hasPlayableVideo())
+                <div class="song-media" id="song-player" style="{{ $song->group->bandStyle() }}">
+                    @if ($song->youtubeId())
+                        <iframe
+                            class="frame song-frame"
+                            src="https://www.youtube-nocookie.com/embed/{{ $song->youtubeId() }}?rel=0"
+                            title="{{ $song->title }}"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                        ></iframe>
+                    @elseif ($song->localVideoUrl())
+                        <video
+                            class="song-video"
+                            controls
+                            playsinline
+                            preload="metadata"
+                            @if ($song->posterUrl()) poster="{{ $song->posterUrl() }}" @endif
+                            src="{{ $song->localVideoUrl() }}"
+                        >
+                            <a href="{{ $song->localVideoUrl() }}">{{ __('pages.common.play_video') }}</a>
+                        </video>
+                    @endif
+                </div>
+            @else
                 <div class="cover {{ $song->posterUrl() ? 'has-poster' : '' }}" style="{{ $song->group->bandStyle() }}">
                     @if ($song->posterUrl())
                         <img src="{{ $song->posterUrl() }}" alt="Poster for {{ $song->title }}">
@@ -70,7 +68,7 @@
                         <span class="cover-play" aria-hidden="true"></span>
                     @endif
                 </div>
-            @endunless
+            @endif
             <div class="player">
                 <h1 class="display">{{ $song->title }}</h1>
                 <p class="meta">{{ __('pages.music.show_meta', ['date' => $song->released_on->format('F Y'), 'genre' => $song->group->genre]) }}</p>
