@@ -69,7 +69,7 @@
                     <li>
                         <span>{{ str_pad((string) $song->highlight_position, 2, '0', STR_PAD_LEFT) }}</span>
                         <a href="{{ route('music.show', $song) }}">{{ $song->title }} <small>{{ $song->group->name }}</small></a>
-                        <a href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.listen') }}</a>
+                        <a href="{{ route('music.show', $song) }}">{{ __('pages.common.listen') }}</a>
                     </li>
                 @endforeach
             </ol>
@@ -96,7 +96,7 @@
                         <div class="credit-song" role="cell">
                             <h3><a href="{{ route('music.show', $song) }}">{{ $song->title }}</a></h3>
                             <p>{{ $song->description }}</p>
-                            <a class="text-link credit-listen-mobile" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.listen_here') }}</a>
+                            <a class="text-link credit-listen-mobile" href="{{ route('music.show', $song) }}">{{ __('pages.common.listen_here') }}</a>
                         </div>
                         <dl class="credit-roles" role="cell">
                             @foreach ($song->credits() as $role => $name)
@@ -109,7 +109,7 @@
                             @foreach ($song->credits() as $role => $name)
                                 <p class="{{ $name ? '' : 'pending' }}">{{ $name ?: __('pages.common.to_be_credited') }}</p>
                             @endforeach
-                            <a class="text-link" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.listen_here') }}</a>
+                            <a class="text-link" href="{{ route('music.show', $song) }}">{{ __('pages.common.listen_here') }}</a>
                         </div>
                     </article>
                 @endforeach

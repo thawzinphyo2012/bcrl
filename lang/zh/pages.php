@@ -12,6 +12,7 @@ return [
         'back_home' => '返回首页',
         'back_artists' => '返回艺人列表',
         'listen_here' => '在此收听',
+        'open_listen_link' => '打开链接',
         'listen' => '收听',
         'play_audio' => '播放音频',
         'apply_now' => '立即申请',

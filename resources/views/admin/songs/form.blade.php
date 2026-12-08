@@ -31,8 +31,9 @@
                 <input type="date" name="released_on" value="{{ old('released_on', optional($song->released_on)->toDateString() ?? $song->released_on) }}" required>
             </label>
             <label class="admin-field wide">
-                <span>Listen URL</span>
-                <input type="url" name="listen_url" value="{{ old('listen_url', $song->listen_url) }}" required>
+                <span>External listen link</span>
+                <input type="url" name="listen_url" value="{{ old('listen_url', $song->listen_url) }}" placeholder="https://t.me/... or YouTube / Drive">
+                <small class="admin-help">Shown on the song page as “Open link”. Leave blank if you only want the on-site song page. Card “Listen here” always opens the song page.</small>
             </label>
             <label class="admin-field wide">
                 <span>Description</span>

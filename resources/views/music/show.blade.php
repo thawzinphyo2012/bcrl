@@ -25,7 +25,9 @@
                     </audio>
                 @endif
                 <div class="actions">
-                    <a class="btn btn-ink" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.listen_here') }}</a>
+                    @if ($song->listen_url)
+                        <a class="btn btn-ink" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.open_listen_link') }}</a>
+                    @endif
                     <a class="btn btn-line" href="{{ route('artists.show', $song->group) }}">{{ $song->group->name }}</a>
                 </div>
                 <dl class="song-credits">

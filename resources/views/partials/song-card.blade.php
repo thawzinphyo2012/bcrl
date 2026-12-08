@@ -16,5 +16,5 @@
             <a href="{{ $song->audioUrl() }}">{{ __('pages.common.play_audio') }}</a>
         </audio>
     @endif
-    <p><a class="text-link" href="{{ $song->listen_url }}" target="_blank" rel="noopener noreferrer">{{ __('pages.common.listen_here') }}</a></p>
+    <p><a class="text-link" href="{{ route('music.show', $song) }}">{{ __('pages.common.listen_here') }}</a></p>
 </article>

@@ -82,11 +82,11 @@ class SongController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'group_id' => ['required', 'exists:groups,id'],
             'title' => ['required', 'string', 'max:160'],
             'slug' => ['nullable', 'string', 'max:180'],
-            'listen_url' => ['required', 'url', 'max:500'],
+            'listen_url' => ['nullable', 'url', 'max:500'],
             'description' => ['required', 'string', 'max:1000'],
             'songwriter' => ['nullable', 'string', 'max:160'],
             'producer' => ['nullable', 'string', 'max:160'],
@@ -95,5 +95,9 @@ class SongController extends Controller
             'highlight_position' => ['nullable', 'integer', 'min:1', 'max:99'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:255'],
         ]);
+
+        $data['listen_url'] = filled($data['listen_url'] ?? null) ? $data['listen_url'] : null;
+
+        return $data;
     }
 }

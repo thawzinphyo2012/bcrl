@@ -12,6 +12,7 @@ return [
         'back_home' => 'Back to home',
         'back_artists' => 'Back to artists',
         'listen_here' => 'Listen here',
+        'open_listen_link' => 'Open link',
         'listen' => 'Listen',
         'play_audio' => 'Play audio',
         'apply_now' => 'Apply now',
