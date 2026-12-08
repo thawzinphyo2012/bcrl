@@ -9,13 +9,13 @@
 @endphp
 
 @section('content')
-    <section class="page-hero">
-        <p class="kicker">08 — Account</p>
-        <h1>{{ __('site.auth.account_title') }}</h1>
-        <p>{{ __('site.auth.account_text') }}</p>
-    </section>
+    <section class="auth-stage">
+        <header class="auth-stage-head">
+            <p class="kicker">08 — Account</p>
+            <h1>{{ __('site.auth.account_title') }}</h1>
+            <p>{{ __('site.auth.account_text') }}</p>
+        </header>
 
-    <section class="section auth-section auth-combo">
         <div class="auth-panel" data-auth-panel data-active="{{ $authTab }}">
             <div class="auth-tabs" role="tablist" aria-label="{{ __('site.auth.account_title') }}">
                 <button
@@ -106,3 +106,4 @@
         </div>
     </section>
 @endsection
+
