@@ -8,6 +8,8 @@ return [
         'group' => 'Group :no',
         'official_channel' => 'Official channel',
         'all_artists' => 'All artists',
+        'back' => 'Back',
+        'back_artists' => 'Back to artists',
         'listen_here' => 'Listen here',
         'listen' => 'Listen',
         'play_audio' => 'Play audio',
