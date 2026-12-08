@@ -453,6 +453,211 @@ bindScrollChrome();
 bindCursorGlow();
 bindShineSweep();
 bindFaqAccordion();
+bindAnimSelects();
+
+function bindAnimSelects() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const closeAll = (except = null) => {
+        document.querySelectorAll('[data-anim-select-root].is-open').forEach((root) => {
+            if (except && root === except) {
+                return;
+            }
+            setOpen(root, false);
+        });
+    };
+
+    const setOpen = (root, open) => {
+        const trigger = root.querySelector('[data-anim-select-trigger]');
+        const panel = root.querySelector('[data-anim-select-panel]');
+        if (!trigger || !panel) {
+            return;
+        }
+
+        root.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+        if (reduceMotion) {
+            panel.hidden = !open;
+            panel.style.height = '';
+            panel.style.opacity = '';
+            return;
+        }
+
+        if (open) {
+            panel.hidden = false;
+            panel.style.overflow = 'hidden';
+            panel.style.height = '0px';
+            panel.style.opacity = '0';
+            void panel.offsetHeight;
+            panel.style.transition = 'height 0.28s ease, opacity 0.22s ease, transform 0.28s ease';
+            panel.style.transform = 'translateY(-4px)';
+            requestAnimationFrame(() => {
+                panel.style.height = `${panel.scrollHeight}px`;
+                panel.style.opacity = '1';
+                panel.style.transform = 'translateY(0)';
+            });
+
+            const onEnd = (event) => {
+                if (event.propertyName !== 'height') {
+                    return;
+                }
+                panel.removeEventListener('transitionend', onEnd);
+                if (root.classList.contains('is-open')) {
+                    panel.style.height = 'auto';
+                    panel.style.overflow = '';
+                }
+            };
+            panel.addEventListener('transitionend', onEnd);
+            return;
+        }
+
+        const height = panel.scrollHeight;
+        panel.style.overflow = 'hidden';
+        panel.style.height = `${height}px`;
+        panel.style.opacity = '1';
+        void panel.offsetHeight;
+        panel.style.transition = 'height 0.24s ease, opacity 0.18s ease, transform 0.24s ease';
+        panel.style.height = '0px';
+        panel.style.opacity = '0';
+        panel.style.transform = 'translateY(-4px)';
+
+        const onEnd = (event) => {
+            if (event.propertyName !== 'height') {
+                return;
+            }
+            panel.removeEventListener('transitionend', onEnd);
+            panel.hidden = true;
+            panel.style.height = '';
+            panel.style.opacity = '';
+            panel.style.transform = '';
+            panel.style.overflow = '';
+            panel.style.transition = '';
+        };
+        panel.addEventListener('transitionend', onEnd);
+    };
+
+    document.querySelectorAll('select[data-anim-select]').forEach((select) => {
+        if (select.dataset.animSelectBound === '1') {
+            return;
+        }
+        select.dataset.animSelectBound = '1';
+
+        const field = select.closest('.field') || select.parentElement;
+        const root = document.createElement('div');
+        root.className = 'anim-select';
+        root.dataset.animSelectRoot = '';
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'anim-select-trigger';
+        trigger.dataset.animSelectTrigger = '';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+
+        const label = document.createElement('span');
+        label.className = 'anim-select-label';
+        label.dataset.animSelectLabel = '';
+
+        const chevron = document.createElement('span');
+        chevron.className = 'anim-select-chevron';
+        chevron.setAttribute('aria-hidden', 'true');
+
+        trigger.append(label, chevron);
+
+        const panel = document.createElement('div');
+        panel.className = 'anim-select-panel';
+        panel.dataset.animSelectPanel = '';
+        panel.setAttribute('role', 'listbox');
+        panel.hidden = true;
+
+        const syncLabel = () => {
+            const selected = select.options[select.selectedIndex];
+            const text = selected?.textContent?.trim() || '';
+            label.textContent = text;
+            label.classList.toggle('is-placeholder', !select.value);
+            trigger.classList.toggle('has-value', Boolean(select.value));
+        };
+
+        [...select.options].forEach((option) => {
+            if (option.disabled && option.value === '') {
+                return;
+            }
+
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'anim-select-option';
+            item.dataset.value = option.value;
+            item.setAttribute('role', 'option');
+            item.setAttribute('aria-selected', option.selected ? 'true' : 'false');
+            item.textContent = option.textContent?.trim() || option.value;
+
+            if (option.selected) {
+                item.classList.add('is-active');
+            }
+
+            item.addEventListener('click', () => {
+                select.value = option.value;
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+
+                panel.querySelectorAll('.anim-select-option').forEach((btn) => {
+                    const active = btn === item;
+                    btn.classList.toggle('is-active', active);
+                    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+
+                syncLabel();
+                setOpen(root, false);
+            });
+
+            panel.appendChild(item);
+        });
+
+        select.classList.add('anim-select-native');
+        select.tabIndex = -1;
+        select.setAttribute('aria-hidden', 'true');
+
+        select.parentNode.insertBefore(root, select);
+        root.append(trigger, panel, select);
+
+        syncLabel();
+
+        trigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            const willOpen = !root.classList.contains('is-open');
+            closeAll();
+            setOpen(root, willOpen);
+        });
+
+        select.addEventListener('invalid', () => {
+            root.classList.add('is-invalid');
+        });
+
+        select.addEventListener('change', () => {
+            root.classList.remove('is-invalid');
+            syncLabel();
+        });
+
+        if (field) {
+            field.classList.add('has-anim-select');
+        }
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element) || target.closest('[data-anim-select-root]')) {
+            return;
+        }
+        closeAll();
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeAll();
+        }
+    });
+}
 
 function bindFaqAccordion() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

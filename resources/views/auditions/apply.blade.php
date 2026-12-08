@@ -60,7 +60,7 @@
                 <div class="form-grid">
                     <label class="field">
                         <span>{{ __('pages.apply.interest') }}</span>
-                        <select name="interest" required>
+                        <select name="interest" required data-anim-select>
                             <option value="" @selected(old('interest') === null) disabled>{{ __('pages.common.choose_one') }}</option>
                             @foreach ($interestOptions as $value => $label)
                                 <option value="{{ $value }}" @selected(old('interest') === $value)>{{ $label }}</option>
@@ -70,7 +70,7 @@
                     </label>
                     <label class="field">
                         <span>{{ __('pages.apply.experience') }}</span>
-                        <select name="experience" required>
+                        <select name="experience" required data-anim-select>
                             <option value="" @selected(old('experience') === null) disabled>{{ __('pages.common.choose_one') }}</option>
                             @foreach ($experienceOptions as $value => $label)
                                 <option value="{{ $value }}" @selected(old('experience') === $value)>{{ $label }}</option>

@@ -2164,7 +2164,7 @@ html[lang="zh"] { line-height: 1.7; }
     line-height: 1.55;
 }
 
-.apply-form .field select {
+.apply-form .field select:not(.anim-select-native) {
     appearance: none;
     background-image:
         linear-gradient(45deg, transparent 50%, var(--gold) 50%),
@@ -2175,6 +2175,165 @@ html[lang="zh"] { line-height: 1.7; }
     background-size: 6px 6px, 6px 6px;
     background-repeat: no-repeat;
     padding-right: 40px;
+}
+
+.anim-select {
+    position: relative;
+    z-index: 1;
+}
+
+.anim-select.is-open {
+    z-index: 8;
+}
+
+.anim-select-native {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    min-height: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.anim-select-trigger {
+    appearance: none;
+    width: 100%;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(244, 240, 239, 0.16);
+    background: rgba(0, 0, 0, 0.48);
+    color: var(--foam);
+    font: inherit;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.anim-select-trigger:hover {
+    border-color: rgba(244, 240, 239, 0.28);
+}
+
+.anim-select.is-open .anim-select-trigger,
+.anim-select-trigger:focus-visible {
+    outline: none;
+    border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+    background: rgba(0, 0, 0, 0.58);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 16%, transparent);
+}
+
+.anim-select.is-invalid .anim-select-trigger {
+    border-color: color-mix(in srgb, #ff5a5a 55%, transparent);
+}
+
+.anim-select-label.is-placeholder {
+    color: color-mix(in srgb, var(--muted) 90%, transparent);
+}
+
+.anim-select-chevron {
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg) translateY(-1px);
+    flex-shrink: 0;
+    opacity: 0.9;
+    transition: transform 0.28s ease;
+}
+
+.anim-select.is-open .anim-select-chevron {
+    transform: rotate(-135deg) translateY(-1px);
+}
+
+.anim-select-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 12;
+    display: grid;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+    background:
+        radial-gradient(180px 80px at 100% 0%, var(--gold-soft), transparent 60%),
+        color-mix(in srgb, var(--nav-panel, #14110f) 96%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    transform-origin: top center;
+}
+
+.anim-select-option {
+    appearance: none;
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    background: transparent;
+    color: var(--foam);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.anim-select-option:hover,
+.anim-select-option:focus-visible {
+    outline: none;
+    background: var(--gold-soft);
+    color: var(--gold);
+}
+
+.anim-select-option.is-active {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 92%, #fff 8%), var(--gold));
+    color: #111;
+}
+
+[data-theme="light"] .anim-select-trigger {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(23, 19, 15, 0.12);
+    color: #17130f;
+}
+
+[data-theme="light"] .anim-select-panel {
+    background:
+        radial-gradient(180px 80px at 100% 0%, rgba(226, 163, 34, 0.12), transparent 60%),
+        rgba(255, 252, 247, 0.98);
+    box-shadow: 0 18px 36px rgba(40, 28, 16, 0.14);
+}
+
+[data-theme="light"] .anim-select-option {
+    color: #17130f;
+}
+
+@media (max-width: 759px) {
+    .anim-select-trigger {
+        min-height: 48px;
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .anim-select-chevron,
+    .anim-select-panel,
+    .anim-select-option {
+        transition: none !important;
+    }
 }
 
 .apply-form .field input:hover,
