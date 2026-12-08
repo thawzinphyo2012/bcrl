@@ -47,7 +47,11 @@
         @unless (request()->routeIs('studio.*') || request()->routeIs('dashboard') || request()->routeIs('login') || request()->routeIs('register'))
         <div class="ticker" aria-hidden="true">
             <div class="ticker-track">
-                @foreach (array_merge(__('site.ticker'), __('site.ticker')) as $line)
+                @php
+                    $tickerLines = __('site.ticker');
+                    $tickerLines = is_array($tickerLines) ? $tickerLines : [];
+                @endphp
+                @foreach (array_merge($tickerLines, $tickerLines) as $line)
                     <span>{{ $line }}</span>
                 @endforeach
             </div>

@@ -70,10 +70,20 @@ class AppServiceProvider extends ServiceProvider
 
             $prefixed = [];
             foreach ($lines as $key => $value) {
-                $prefixed['site.'.$key] = $value;
+                $fullKey = 'site.'.$key;
+                $existing = trans($fullKey, [], $locale);
+
+                // Never let a flat DB string wipe an array from lang files (e.g. site.ticker).
+                if (is_array($existing) && ! is_array($value)) {
+                    continue;
+                }
+
+                $prefixed[$fullKey] = $value;
             }
 
-            app('translator')->addLines($prefixed, $locale);
+            if ($prefixed !== []) {
+                app('translator')->addLines($prefixed, $locale);
+            }
         }
     }
 }
