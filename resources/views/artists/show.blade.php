@@ -4,14 +4,24 @@
 @section('description', $group->name.' — '.$group->localizedConcept().'. '.$group->localizedSummary())
 
 @section('content')
+    @php
+        $homeUrl = route('home');
+        $artistsUrl = route('artists.index');
+        $previousPath = rtrim((string) parse_url(url()->previous(), PHP_URL_PATH), '/') ?: '/';
+        $homePath = rtrim((string) parse_url($homeUrl, PHP_URL_PATH), '/') ?: '/';
+        $artistsPath = rtrim((string) parse_url($artistsUrl, PHP_URL_PATH), '/') ?: '/';
+        $cameFromHome = $previousPath === $homePath;
+        $backUrl = $cameFromHome ? $homeUrl : $artistsUrl;
+        $backAria = $cameFromHome ? __('pages.common.back_home') : __('pages.common.back_artists');
+    @endphp
     <section class="section group-detail">
         <a
             class="page-back"
-            href="{{ route('artists.index') }}"
-            aria-label="{{ __('pages.common.back_artists') }}"
+            href="{{ $backUrl }}"
+            aria-label="{{ $backAria }}"
             data-smart-back
-            data-home-url="{{ route('home') }}"
-            data-artists-url="{{ route('artists.index') }}"
+            data-home-url="{{ $homeUrl }}"
+            data-artists-url="{{ $artistsUrl }}"
             data-home-label="{{ __('pages.common.back_home') }}"
             data-artists-label="{{ __('pages.common.back_artists') }}"
         >
